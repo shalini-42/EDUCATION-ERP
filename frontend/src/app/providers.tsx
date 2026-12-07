@@ -1,0 +1,13 @@
+import { useState, type ReactNode } from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ToastProvider } from '@/components/common/Toast'
+import { AuthProvider } from '@/features/auth/AuthContext'
+
+export function Providers({ children }: { children: ReactNode }) {
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 60_000, retry: 1 } } }))
+  return (
+    <QueryClientProvider client={client}>
+      <AuthProvider><ToastProvider>{children}</ToastProvider></AuthProvider>
+    </QueryClientProvider>
+  )
+}

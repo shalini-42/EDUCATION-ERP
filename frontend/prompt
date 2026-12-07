@@ -1,0 +1,954 @@
+# MASTER DEVELOPMENT PROMPT — EDUCORE ERP
+
+## Premium School Management ERP Website
+
+Act as a Senior Full-Stack Software Architect, Senior React Developer, UI/UX Designer, and SaaS Product Engineer.
+
+I want you to develop a complete, professional, enterprise-quality **School Management ERP website** named **EDUCORE ERP**.
+
+This is a real client-oriented software product. It must look and feel like a premium commercial SaaS platform, not a college project, student project, or basic admin template.
+
+---
+
+# 1. PROJECT OVERVIEW
+
+**Product Name:** EDUCORE ERP
+**Product Type:** School Management ERP SaaS
+**Target Market:** Schools in India
+**Currency:** Indian Rupees (₹)
+**Primary Design:** Glossy White + Royal Blue
+**Frontend Framework:** React.js + Vite + TypeScript
+
+The system should help schools manage their complete daily operations through a centralized platform.
+
+IMPORTANT:
+
+- This is exclusively a SCHOOL MANAGEMENT ERP.
+- Do not create college, university, degree, semester, or placement management modules.
+- Design it for Indian schools, including primary, middle, high school, and higher secondary school operations.
+- Build a scalable SaaS-ready application.
+- Start with frontend development and mock data. Do not create a backend or database unless I explicitly request it.
+
+# 2. DESIGN SYSTEM — GLOSSY WHITE + ROYAL BLUE
+
+The entire website must follow a premium, glossy, elegant, modern design.
+
+### Brand identity
+
+Brand name: EDUCORE ERP
+
+Tagline: Smart School Management. Simplified.
+
+### Color palette
+
+Use these colors consistently:
+
+- Primary Royal Blue: #2456C5
+- Deep Royal Blue: #153477
+- Bright Blue: #3978EA
+- White: #FFFFFF
+- Ice White: #F3F7FF
+- Light Blue: #E8F0FF
+- Soft Blue: #DCE8FF
+- Primary Text: #172B4D
+- Secondary Text: #718096
+- Border: #E3EAF5
+- Success: #16A36A
+- Warning: #E6A23C
+- Danger: #DC4C4C
+
+### Glossy finishing requirements
+
+The design must include:
+
+- Clean white surfaces.
+- Elegant royal-blue gradients.
+- Glossy buttons with subtle highlights.
+- Premium glass-like elements used selectively.
+- Soft layered shadows.
+- Beautiful rounded cards.
+- Smooth hover animations.
+- Subtle blue glow effects.
+- Professional gradient backgrounds.
+- Elegant charts and data visualizations.
+- Smooth transitions.
+- Consistent spacing and alignment.
+- Professional icons.
+- Modern typography.
+
+Use Inter or Plus Jakarta Sans.
+
+### Design quality
+
+The UI must resemble a premium commercial SaaS dashboard.
+
+Avoid:
+
+- Cheap-looking templates.
+- Excessive gradients.
+- Too many colors.
+- Overuse of glassmorphism.
+- Heavy animations.
+- Oversized cards.
+- Unnecessary decorations.
+- Poor spacing.
+- Basic HTML-looking tables.
+- Inconsistent button styles.
+
+Use a polished balance of white space, royal blue accents, subtle glossy finishing, and professional layouts.
+
+# 3. TECHNOLOGY STACK
+
+Use the following frontend technologies:
+
+- React.js
+- Vite
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- React Router DOM
+- TanStack React Query
+- Axios
+- React Hook Form
+- Zod
+- Recharts
+- Lucide React
+- Framer Motion
+- date-fns
+- clsx
+- tailwind-merge
+
+Use reusable components and a feature-based architecture.
+
+Do not use Next.js.
+
+Do not use a backend yet.
+
+Do not integrate Supabase, Firebase, or any external database.
+
+# 4. USER ROLES AND ACCESS CONTROL
+
+Create role-based navigation and dashboards.
+
+Roles:
+
+1. Super Admin
+2. Institution Admin
+3. Principal
+4. Teacher
+5. Accountant
+6. HR Manager
+7. Librarian
+8. Parent
+9. Student
+
+Each role must have its own dashboard and relevant navigation.
+
+Examples:
+
+**Super Admin**
+
+- Manage institutions.
+- Manage subscription plans.
+- View platform analytics.
+- Manage SaaS configuration.
+
+**Institution Admin**
+
+- Manage the school.
+- Manage students and staff.
+- Manage academics.
+- Manage fees.
+- Manage reports.
+- Manage school settings.
+
+**Principal**
+
+- View school performance.
+- Monitor attendance.
+- Review examinations.
+- Monitor teachers.
+- View academic reports.
+
+**Teacher**
+
+- View assigned classes.
+- Mark attendance.
+- Manage homework.
+- Enter examination marks.
+- View timetable.
+
+**Accountant**
+
+- Manage fees.
+- Record payments.
+- Manage outstanding balances.
+- Generate receipts.
+- View financial reports.
+
+**HR Manager**
+
+- Manage staff.
+- Manage employee attendance.
+- Manage payroll.
+- Manage leave applications.
+
+**Librarian**
+
+- Manage books.
+- Manage book issues.
+- Manage returns.
+- Track overdue books.
+
+**Parent**
+
+- View children's profiles.
+- View attendance.
+- View examination results.
+- View fee details.
+- View homework.
+- View school announcements.
+
+**Student**
+
+- View profile.
+- View timetable.
+- View attendance.
+- View homework.
+- View examination results.
+- View announcements.
+
+For the frontend demo, create a role selector or demo login flow. Clearly label it as demo authentication. Do not claim it provides production-secure authentication.
+
+# 5. COMPLETE ERP MODULES
+
+Create the following modules with separate pages and working frontend interactions.
+
+## A. Authentication
+
+- Login page.
+- Forgot password.
+- Reset password UI.
+- Demo role selection.
+- User profile.
+- Logout.
+- Role-based navigation.
+
+## B. Super Admin
+
+- Super Admin dashboard.
+- Institution management.
+- Add institution.
+- Edit institution.
+- Institution details.
+- Subscription plans.
+- Subscription management.
+- Platform analytics.
+- Platform settings.
+
+## C. Institution Dashboard
+
+Display:
+
+- Total students.
+- Total teachers.
+- Total staff.
+- Total parents.
+- Total classes.
+- Today's attendance.
+- Fee collection.
+- Pending fees.
+- Upcoming examinations.
+- Recent admissions.
+- Recent activities.
+
+Include professional charts:
+
+- Student enrollment chart.
+- Attendance chart.
+- Fee collection chart.
+- Class-wise student distribution.
+- Monthly revenue chart.
+
+## D. Admissions Management
+
+- Admission dashboard.
+- New admission application.
+- Admission enquiry.
+- Applicant list.
+- Application details.
+- Application status.
+- Document uploads.
+- Approve or reject applications.
+- Admission reports.
+
+Statuses:
+
+- New
+- Under Review
+- Approved
+- Rejected
+- Enrolled
+
+## E. Student Management
+
+- Student list.
+- Add student.
+- Edit student.
+- Student profile.
+- Student admission number.
+- Student photograph.
+- Parent information.
+- Address information.
+- Class and section allocation.
+- Student documents.
+- Student attendance history.
+- Academic history.
+- Student promotion.
+- Student transfer.
+- Student status.
+
+## F. Parent Management
+
+- Parent list.
+- Add parent.
+- Edit parent.
+- Parent profile.
+- Contact details.
+- Link multiple children.
+- Parent communication history.
+
+## G. Classes and Sections
+
+- Class management.
+- Section management.
+- Create class.
+- Create section.
+- Assign class teacher.
+- Student allocation.
+- Class strength.
+- Class details.
+
+## H. Academic Management
+
+- Academic years.
+- Subjects.
+- Subject allocation.
+- Class teacher allocation.
+- Grading configuration.
+- Academic calendar.
+- School holidays.
+- Promotion rules.
+
+## I. Attendance Management
+
+- Student attendance.
+- Teacher attendance.
+- Staff attendance.
+- Daily attendance.
+- Monthly attendance.
+- Attendance reports.
+- Present, absent, late, and leave statuses.
+- Class-wise attendance.
+- Attendance percentage.
+- Attendance calendar.
+
+## J. Examination Management
+
+- Examination types.
+- Examination schedules.
+- Exam timetable.
+- Subject-wise marks.
+- Marks entry.
+- Grade calculation.
+- Report cards.
+- Student results.
+- Class performance.
+- Examination reports.
+
+## K. Fees Management
+
+- Fee categories.
+- Fee structures.
+- Class-wise fees.
+- Student fee assignment.
+- Fee collection.
+- Payment records.
+- Pending fees.
+- Fee discounts.
+- Concessions.
+- Late fees.
+- Payment receipts.
+- Fee reports.
+
+Use ₹ for currency.
+
+For the frontend demo, payment records must be clearly simulated. Do not claim that real payments are processed or verified.
+
+## L. Timetable Management
+
+- Class timetable.
+- Teacher timetable.
+- Subject allocation.
+- Period management.
+- Room allocation.
+- Weekly schedule.
+- Timetable conflict indicators.
+
+## M. Homework Management
+
+- Assign homework.
+- Class-wise homework.
+- Subject-wise homework.
+- Due dates.
+- Attachments.
+- Student submissions.
+- Submission status.
+- Teacher feedback.
+
+## N. Staff Management
+
+- Staff directory.
+- Add staff.
+- Edit staff.
+- Staff profiles.
+- Department.
+- Designation.
+- Joining date.
+- Contact information.
+- Staff documents.
+- Employment status.
+
+## O. HR Management
+
+- Employee attendance.
+- Leave management.
+- Leave applications.
+- Leave approval.
+- Staff records.
+- HR reports.
+
+## P. Payroll Management
+
+- Salary structure.
+- Monthly payroll.
+- Allowances.
+- Deductions.
+- Salary slips.
+- Payroll history.
+- Payroll reports.
+
+Payroll must be presented as simulated frontend data until a real backend is connected.
+
+## Q. Library Management
+
+- Book catalog.
+- Add books.
+- Edit books.
+- Book categories.
+- Book issue.
+- Book return.
+- Student book records.
+- Overdue books.
+- Library reports.
+
+## R. Transport Management
+
+- Vehicle management.
+- Driver management.
+- Route management.
+- Stops.
+- Student transport allocation.
+- Vehicle details.
+- Transport reports.
+
+## S. Hostel Management
+
+- Hostel details.
+- Rooms.
+- Room allocation.
+- Student accommodation.
+- Hostel attendance.
+- Hostel fee details.
+
+Keep this as an optional school facility module.
+
+## T. Certificates Management
+
+- Bonafide certificate.
+- Study certificate.
+- Transfer certificate.
+- Character certificate.
+- Custom certificate.
+- Certificate generation preview.
+- Certificate history.
+
+## U. Communication Management
+
+- School announcements.
+- Notices.
+- Circulars.
+- Parent communication.
+- Teacher communication.
+- Student notifications.
+- Event announcements.
+
+## V. Reports and Analytics
+
+- Student reports.
+- Admission reports.
+- Attendance reports.
+- Examination reports.
+- Fee reports.
+- Staff reports.
+- Payroll reports.
+- Library reports.
+- Transport reports.
+- Export reports.
+- Print reports.
+
+## W. School Settings
+
+- School profile.
+- School logo.
+- Address.
+- Contact information.
+- Academic year settings.
+- Class settings.
+- Grading settings.
+- Notification preferences.
+- User and role settings.
+- General preferences.
+
+# 6. DASHBOARD DESIGN
+
+Create separate dashboards based on roles.
+
+The main Institution Admin dashboard should have:
+
+### Header
+
+- EDUCORE logo.
+- School name.
+- Global search.
+- Notifications.
+- Help icon.
+- User profile.
+- Profile dropdown.
+- Logout.
+
+### Sidebar
+
+- Dashboard.
+- Admissions.
+- Students.
+- Parents.
+- Classes & Sections.
+- Academics.
+- Attendance.
+- Examinations.
+- Fees.
+- Timetable.
+- Homework.
+- Staff.
+- HR & Payroll.
+- Library.
+- Transport.
+- Hostel.
+- Certificates.
+- Communication.
+- Reports.
+- Settings.
+
+Use expandable menu groups where appropriate.
+
+### Main dashboard
+
+- Welcome message.
+- Academic year selector.
+- KPI cards.
+- Interactive charts.
+- Recent admissions.
+- Today's attendance summary.
+- Fee collection overview.
+- Upcoming events.
+- Recent activities.
+
+Keep the dashboard clean, responsive, and visually balanced.
+
+# 7. REUSABLE COMPONENTS
+
+Create reusable components:
+
+- AppSidebar
+- AppHeader
+- PageHeader
+- Breadcrumbs
+- StatCard
+- DataTable
+- SearchInput
+- FilterDropdown
+- Pagination
+- StatusBadge
+- FormField
+- SelectField
+- DatePicker
+- FileUploader
+- ImageUploader
+- Modal
+- ConfirmDialog
+- DropdownMenu
+- Tabs
+- EmptyState
+- LoadingState
+- ErrorState
+- NotificationPanel
+- ProfileMenu
+- ChartCard
+- ExportButton
+
+Each component must have consistent styling.
+
+# 8. FUNCTIONAL REQUIREMENTS
+
+Do not create static-only pages.
+
+All important frontend actions must work with mock data.
+
+Implement:
+
+- Add records.
+- Edit records.
+- Delete records with confirmation.
+- View record details.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Tabs.
+- Dropdown menus.
+- Form validation.
+- Modal dialogs.
+- Toast notifications.
+- Date pickers.
+- File upload previews.
+- Image upload previews.
+- Bulk actions.
+- CSV export.
+- Print functionality.
+- Loading states.
+- Empty states.
+- Error states.
+
+Use local demo persistence where useful.
+
+Separate mock data from UI components.
+
+Clearly label simulated or demo-only actions.
+
+# 9. FRONTEND ARCHITECTURE
+
+Use a clean feature-based folder structure.
+
+```text
+EDUCORE_ERP_FRONTEND/
+│
+├── public/
+│
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── router.tsx
+│   │   └── providers.tsx
+│   │
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   ├── forms/
+│   │   ├── tables/
+│   │   ├── charts/
+│   │   └── dialogs/
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── super-admin/
+│   │   ├── dashboard/
+│   │   ├── admissions/
+│   │   ├── students/
+│   │   ├── parents/
+│   │   ├── academics/
+│   │   ├── classes/
+│   │   ├── attendance/
+│   │   ├── examinations/
+│   │   ├── fees/
+│   │   ├── timetable/
+│   │   ├── homework/
+│   │   ├── staff/
+│   │   ├── hr/
+│   │   ├── payroll/
+│   │   ├── library/
+│   │   ├── transport/
+│   │   ├── hostel/
+│   │   ├── certificates/
+│   │   ├── communication/
+│   │   ├── reports/
+│   │   └── settings/
+│   │
+│   ├── hooks/
+│   ├── layouts/
+│   ├── lib/
+│   ├── mocks/
+│   ├── services/
+│   │   ├── adapters/
+│   │   └── api/
+│   │
+│   ├── types/
+│   ├── utils/
+│   ├── validations/
+│   ├── styles/
+│   │
+│   └── main.tsx
+│
+├── README.md
+├── FRONTEND_ARCHITECTURE.md
+└── PROJECT_PROGRESS.md
+```
+
+You may improve the structure if necessary, but maintain a clean feature-based architecture.
+
+# 10. RESPONSIVE DESIGN
+
+The application must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Desktop:
+
+- Full sidebar.
+- Spacious dashboard.
+- Professional data tables.
+
+Tablet:
+
+- Collapsible sidebar.
+- Responsive cards and charts.
+- Scrollable tables where necessary.
+
+Mobile:
+
+- Mobile navigation drawer.
+- Compact header.
+- Single-column cards.
+- Responsive forms.
+- Touch-friendly buttons.
+- No horizontal page overflow.
+
+# 11. DATA AND SERVICE ARCHITECTURE
+
+For the initial frontend phase:
+
+- Use realistic mock data.
+- Create TypeScript interfaces for all major entities.
+- Keep mock data in separate files.
+- Create service functions for each module.
+- Use a consistent adapter pattern.
+- Use localStorage for appropriate demo persistence.
+- Keep components independent from mock-data implementation.
+- Prepare Axios service configuration for future backend integration.
+
+The frontend should be API-ready.
+
+Do not invent a working backend.
+
+Do not claim that demo authentication, payments, notifications, or database persistence are production-ready.
+
+# 12. CODE QUALITY
+
+Follow these rules:
+
+- Use TypeScript properly.
+- Avoid unnecessary `any`.
+- Use reusable components.
+- Use clear naming conventions.
+- Keep components reasonably small.
+- Avoid duplicate code.
+- Use proper React hooks.
+- Keep business logic separate from UI.
+- Add error handling.
+- Use accessible labels.
+- Add keyboard-friendly interactions.
+- Use proper route protection for the demo roles.
+- Keep the application maintainable and scalable.
+
+# 13. TESTING
+
+Use:
+
+- Vitest.
+- React Testing Library.
+- TypeScript checks.
+- Production build checks.
+
+Test:
+
+- Login and demo role selection.
+- Role-based navigation.
+- Page routing.
+- Form validation.
+- Add/edit/delete operations.
+- Search and filters.
+- Pagination.
+- Responsive layout.
+- Error and empty states.
+
+Before completing each phase, run:
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+Fix all errors before proceeding.
+
+# 14. DEVELOPMENT PHASES — FOLLOW STRICTLY
+
+Do not attempt to build the entire project in one uncontrolled operation.
+
+Develop in the following phases.
+
+**PHASE 1 — FOUNDATION AND DESIGN SYSTEM**
+
+- Project setup.
+- Install and configure dependencies.
+- Global design tokens.
+- Typography.
+- Buttons.
+- Cards.
+- Forms.
+- Tables.
+- Sidebar.
+- Header.
+- Login page.
+- Role-based layouts.
+- Dashboard layouts.
+- Responsive application shell.
+
+**PHASE 2 — CORE SCHOOL MANAGEMENT**
+
+- Admissions.
+- Students.
+- Parents.
+- Classes.
+- Sections.
+- Academic years.
+- Subjects.
+
+**PHASE 3 — ACADEMIC OPERATIONS**
+
+- Attendance.
+- Examinations.
+- Timetable.
+- Homework.
+- Results.
+
+**PHASE 4 — FINANCE AND STAFF**
+
+- Fees.
+- Fee collection.
+- Receipts.
+- Staff.
+- HR.
+- Leave.
+- Payroll.
+
+**PHASE 5 — SCHOOL FACILITY MODULES**
+
+- Library.
+- Transport.
+- Hostel.
+- Certificates.
+- Communication.
+
+**PHASE 6 — REPORTS AND SAAS ADMINISTRATION**
+
+- Reports.
+- Analytics.
+- Super Admin dashboard.
+- Institution management.
+- Subscription plans.
+- School settings.
+
+**PHASE 7 — FINAL QUALITY AND OPTIMIZATION**
+
+- Responsive testing.
+- Accessibility.
+- Performance.
+- TypeScript validation.
+- Build verification.
+- Bug fixing.
+- Documentation.
+
+# 15. IMPORTANT WORKING INSTRUCTIONS
+
+Follow these instructions carefully:
+
+1. First inspect my existing project files and folder structure.
+2. Do not delete or overwrite working project files without checking them.
+3. Do not assume a package is installed. Inspect package.json first.
+4. Use React + Vite + TypeScript only.
+5. Do not switch to Next.js.
+6. Do not create backend code.
+7. Do not use a database.
+8. Do not create college or university features.
+9. Follow the white and royal-blue glossy design consistently.
+10. Build reusable components before creating many individual pages.
+11. Do not create empty pages or fake buttons.
+12. All visible navigation items should lead to working pages.
+13. Implement realistic frontend demo interactions.
+14. Maintain PROJECT_PROGRESS.md.
+15. Maintain FRONTEND_ARCHITECTURE.md.
+16. Update documentation as the project grows.
+17. Do not move to the next phase until the current phase passes its checks and I approve it.
+18. When a phase is complete, explain what was created, which files changed, and how to test it.
+19. Give me exact Windows PowerShell commands when terminal commands are needed.
+20. Always provide complete file contents when I request a complete file.
+
+# 16. START DEVELOPMENT NOW
+
+First, inspect my existing React + Vite + TypeScript project.
+
+My project folder is:
+
+```text
+D:\EDUCORE_ERP\frontend 
+```
+
+Start with **PHASE 1 ONLY**.
+
+First:
+
+- Inspect the current files.
+- Inspect package.json.
+- Check the existing Vite and TypeScript configuration.
+- Check whether Tailwind CSS v4 is configured.
+- Identify missing dependencies.
+- Propose the required setup changes.
+- Build the premium EDUCORE ERP design system.
+- Build the complete responsive application shell.
+- Build the login/demo role selection screen.
+- Build the role-based dashboard foundation.
+- Create the progress and architecture documentation.
+
+Do not start Phase 2 until I approve Phase 1.
+
+**FINAL DESIGN EXPECTATION:**
+
+EDUCORE ERP must look like a premium, polished, enterprise-level Indian School Management SaaS product, using glossy white surfaces, elegant royal-blue gradients, refined shadows, modern typography, beautiful dashboard cards, professional charts, and smooth responsive interactions.
+
+The finished product should look like a real commercial ERP that a school would confidently use.
