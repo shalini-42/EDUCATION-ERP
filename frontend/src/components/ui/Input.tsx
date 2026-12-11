@@ -6,8 +6,8 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
     <input
       ref={ref}
       className={cn(
-        'h-11 w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors',
-        'hover:border-royal-bright/40 focus:border-royal-bright focus:outline-none focus:ring-4 focus:ring-royal-bright/15',
+        'h-11 w-full rounded-xl border border-line bg-field px-3.5 text-sm text-ink placeholder:text-muted/70 transition-colors',
+        'hover:border-royal-bright/40 focus:border-royal-bright focus:bg-white focus:outline-none focus:ring-4 focus:ring-royal-bright/15',
         'aria-[invalid=true]:border-danger',
         className,
       )}
@@ -37,7 +37,7 @@ FormField.displayName = 'FormField'
 import type { SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 
 const controlBase =
-  'w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink transition-colors hover:border-royal-bright/40 focus:border-royal-bright focus:outline-none focus:ring-4 focus:ring-royal-bright/15 aria-[invalid=true]:border-danger'
+  'w-full rounded-xl border border-line bg-field px-3.5 text-sm text-ink transition-colors hover:border-royal-bright/40 focus:border-royal-bright focus:bg-white focus:outline-none focus:ring-4 focus:ring-royal-bright/15 aria-[invalid=true]:border-danger'
 
 function FieldShell({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (

@@ -14,7 +14,7 @@ export function ImageUploader({ value, onChange, label = 'Photograph' }: { value
   }
   return (
     <div className="flex items-center gap-4">
-      <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-dashed border-royal-bright/50 bg-ice text-royal">
+      <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl border border-dashed border-royal-bright/50 bg-ice text-royal-ink">
         {value ? <img src={value} alt={`${label} preview`} className="size-full object-cover" /> : <ImagePlus className="size-6" aria-hidden />}
       </div>
       <div>
@@ -48,7 +48,7 @@ export function FileUploader({ value, onChange, label = 'Documents' }: { value: 
         <ul className="mt-3 space-y-1.5">
           {value.map((d, i) => (
             <li key={`${d.name}-${i}`} className="flex items-center gap-2 rounded-lg bg-ice px-3 py-2 text-sm">
-              <FileText className="size-4 text-royal" aria-hidden />
+              <FileText className="size-4 text-royal-ink" aria-hidden />
               <span className="min-w-0 flex-1 truncate">{d.name}</span>
               <span className="text-xs text-muted">{Math.max(1, Math.round(d.size / 1024))} KB</span>
               <button type="button" aria-label={`Remove ${d.name}`} onClick={() => onChange(value.filter((_, j) => j !== i))} className="text-muted hover:text-danger-ink"><X className="size-4" /></button>

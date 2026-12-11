@@ -121,7 +121,7 @@ export function HomeworkPage() {
         {detail && (
           <div className="space-y-4">
             <p className="text-sm">{detail.description}</p>
-            {detail.attachments.map((d) => <p key={d.name} className="flex items-center gap-2 text-sm"><FileText className="size-4 text-royal" />{d.name}</p>)}
+            {detail.attachments.map((d) => <p key={d.name} className="flex items-center gap-2 text-sm"><FileText className="size-4 text-royal-ink" />{d.name}</p>)}
             {isLearner && student ? (
               <div className="rounded-xl bg-ice p-4 text-sm">
                 <p className="font-semibold">Your submission: <StatusBadge tone={subTone[subFor(detail.id, student.id)?.status ?? 'Pending']}>{subFor(detail.id, student.id)?.status ?? 'Pending'}</StatusBadge></p>

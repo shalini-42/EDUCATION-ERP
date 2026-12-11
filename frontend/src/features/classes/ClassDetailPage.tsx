@@ -44,7 +44,7 @@ export function ClassDetailPage() {
       <Breadcrumbs items={[{ label: 'Classes & Sections', to: '/classes' }, { label: cls.name }]} />
       <PageHeader title={cls.name} description={`${rows.length} students shown · ${cls.sections.length} section(s)`} />
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="p-5 lg:col-span-1">
+        <Card tone="accent" className="p-5 lg:col-span-1">
           <h2 className="font-bold">Sections</h2>
           <ul className="mt-3 divide-y divide-line text-sm">{cls.sections.map((s) => <li key={s.id} className="flex justify-between py-2.5"><span className="font-semibold">Section {s.name}</span><span className="text-muted">{teacherName(s.teacherId)}</span></li>)}</ul>
           <h2 className="mt-5 font-bold">Subjects</h2>

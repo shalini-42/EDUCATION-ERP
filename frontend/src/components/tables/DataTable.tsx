@@ -59,7 +59,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, pageSize = 
         <table className="w-full min-w-[640px] text-left text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead>
-            <tr className="border-b border-line bg-ice/70 text-xs font-semibold text-muted">
+            <tr className="th-tint border-b border-line text-xs font-semibold text-ink/80">
               {selectable && (
                 <th scope="col" className="w-10 px-4 py-3">
                   <input type="checkbox" aria-label="Select all on this page" checked={allOnPage} className="size-4 accent-royal"
@@ -69,7 +69,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, pageSize = 
               {columns.map((c) => (
                 <th key={c.key} scope="col" aria-sort={sort?.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined} className={cn('px-4 py-3', c.className)}>
                   {c.sortValue ? (
-                    <button type="button" onClick={() => toggleSort(c.key)} className="inline-flex items-center gap-1 hover:text-royal">
+                    <button type="button" onClick={() => toggleSort(c.key)} className="inline-flex items-center gap-1 hover:text-royal-ink">
                       {c.header}
                       {sort?.key === c.key ? (sort.dir === 'asc' ? <ArrowUp className="size-3.5" /> : <ArrowDown className="size-3.5" />) : <ChevronsUpDown className="size-3.5 opacity-50" />}
                     </button>
@@ -80,7 +80,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, pageSize = 
           </thead>
           <tbody className="divide-y divide-line">
             {visible.map((row) => (
-              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row) : undefined} className={cn('transition-colors hover:bg-ice/60', onRowClick && 'cursor-pointer')}>
+              <tr key={row.id} onClick={onRowClick ? () => onRowClick(row) : undefined} className={cn('row-hover transition-colors', onRowClick && 'cursor-pointer')}>
                 {selectable && (
                   <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" aria-label="Select row" checked={selected.includes(row.id)} className="size-4 accent-royal"

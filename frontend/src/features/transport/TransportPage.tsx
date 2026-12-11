@@ -134,7 +134,7 @@ function RoutesTab() {
           <Card key={r.id} className="p-5">
             <div className="flex items-start justify-between gap-2"><div><h2 className="font-bold text-royal-deep">{r.name}</h2><p className="text-xs text-muted">{vehicles.find((v) => v.id === r.vehicleId)?.regNo ?? 'No vehicle'} · {formatINR(r.monthlyFee)} per month · {allocs.filter((a) => a.routeId === r.id).length} students</p></div>
               <div className="flex gap-1"><Button size="icon" variant="ghost" aria-label={`Edit ${r.name}`} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button><Button size="icon" variant="ghost" aria-label={`Delete ${r.name}`} onClick={() => allocs.some((a) => a.routeId === r.id) ? toast.error('Students are allocated to this route. Move them first.') : setDel(r)}><Trash2 className="size-4 text-danger-ink" /></Button></div></div>
-            <ol className="mt-3 space-y-2">{r.stops.map((s, i) => <li key={s.id} className="flex items-center gap-3 text-sm"><span className="grid size-6 place-items-center rounded-full bg-sky-soft text-xs font-bold text-royal">{i + 1}</span><span className="flex-1 font-medium">{s.name}</span><span className="text-xs text-muted">{s.pickupTime}</span></li>)}</ol>
+            <ol className="mt-3 space-y-2">{r.stops.map((s, i) => <li key={s.id} className="flex items-center gap-3 text-sm"><span className="grid size-6 place-items-center rounded-full bg-sky-soft text-xs font-bold text-royal-ink">{i + 1}</span><span className="flex-1 font-medium">{s.name}</span><span className="text-xs text-muted">{s.pickupTime}</span></li>)}</ol>
           </Card>
         ))}
       </div>
@@ -215,7 +215,7 @@ function ReportsTab() {
         <StatCard label="Students using transport" value={String(allocs.length)} icon={Users} /><StatCard label="Monthly revenue" value={formatINR(rows.reduce((n, r) => n + r.revenue, 0))} icon={Wallet} />
       </section>
       <Card><Toolbar><h2 className="mr-auto font-bold">Route utilisation</h2><ExportButton onClick={() => downloadCsv('transport-report.csv', rows.map((r) => ({ Route: r.name, Vehicle: r.vehicle, Students: r.students, Seats: r.seats, 'Utilisation %': r.pct, 'Monthly revenue': r.revenue })))} /></Toolbar><DataTable caption="Route utilisation" rows={rows} columns={columns} /></Card>
-      <Card className="p-5"><h2 className="font-bold">Documents expired or expiring within 30 days</h2><ul className="mt-3 divide-y divide-line">{soon.map((x) => <li key={x.id} className="flex items-center justify-between py-2.5 text-sm"><span className="font-semibold">{x.what}</span><Expiry date={x.date} /></li>)}{soon.length === 0 && <li className="py-3 text-sm text-muted">Nothing expires in the next 30 days.</li>}</ul></Card>
+      <Card tone="accent" className="p-5"><h2 className="font-bold">Documents expired or expiring within 30 days</h2><ul className="mt-3 divide-y divide-line">{soon.map((x) => <li key={x.id} className="flex items-center justify-between py-2.5 text-sm"><span className="font-semibold">{x.what}</span><Expiry date={x.date} /></li>)}{soon.length === 0 && <li className="py-3 text-sm text-muted">Nothing expires in the next 30 days.</li>}</ul></Card>
     </div>
   )
 }

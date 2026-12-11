@@ -35,17 +35,17 @@ export function AdminDashboard() {
         <StatCard label="Pending fees" value={formatINR(d.fees.pending)} icon={Hourglass} />
       </section>
       <section className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Student enrollment" subtitle="Cumulative students by year of admission"><EnrollmentChart data={d.enrollment} /></ChartCard>
-        <ChartCard title="Attendance, recent school days" subtitle="Percentage of students present"><AttendanceChart data={d.attendanceTrend} /></ChartCard>
-        <ChartCard title="Monthly fee collection" subtitle="₹ lakh collected, last 6 months"><FeeChart data={d.feeByMonth} /></ChartCard>
-        <ChartCard title="Students by class" subtitle="Grade bands"><DistributionChart data={d.distribution} /></ChartCard>
+        <ChartCard tone="blue" title="Student enrollment" subtitle="Cumulative students by year of admission"><EnrollmentChart data={d.enrollment} /></ChartCard>
+        <ChartCard tone="cyan" title="Attendance, recent school days" subtitle="Percentage of students present"><AttendanceChart data={d.attendanceTrend} /></ChartCard>
+        <ChartCard tone="orange" title="Monthly fee collection" subtitle="₹ lakh collected, last 6 months"><FeeChart data={d.feeByMonth} /></ChartCard>
+        <ChartCard tone="purple" title="Students by class" subtitle="Grade bands"><DistributionChart data={d.distribution} /></ChartCard>
       </section>
       <section className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5"><h2 className="text-base font-bold">Recent admissions</h2>
           <ul className="mt-3 divide-y divide-line">{d.recentAdmissions.map((a) => <li key={a.id} className="flex items-center justify-between gap-3 py-3"><div><p className="text-sm font-semibold">{a.applicantName}</p><p className="text-xs text-muted">{a.classApplied}</p></div><StatusBadge tone={tone[a.status]}>{a.status}</StatusBadge></li>)}{d.recentAdmissions.length === 0 && <li className="py-3 text-sm text-muted">No applications yet.</li>}</ul></Card>
-        <Card className="p-5"><h2 className="text-base font-bold">Upcoming events</h2>
-          <ul className="mt-3 space-y-3">{d.events.map((e) => <li key={e.id} className="flex items-center gap-3"><span className="grid h-11 w-14 shrink-0 place-items-center rounded-xl bg-sky-soft text-xs font-bold text-royal">{shortDate(e.date)}</span><p className="text-sm font-medium">{e.title}</p></li>)}{d.events.length === 0 && <li className="text-sm text-muted">Nothing scheduled.</li>}</ul></Card>
-        <Card className="p-5"><h2 className="text-base font-bold">Recent activity</h2>
+        <Card tone="green" className="p-5"><h2 className="text-base font-bold">Upcoming events</h2>
+          <ul className="mt-3 space-y-3">{d.events.map((e) => <li key={e.id} className="flex items-center gap-3"><span className="grid h-11 w-14 shrink-0 place-items-center rounded-xl bg-sky-soft text-xs font-bold text-royal-ink">{shortDate(e.date)}</span><p className="text-sm font-medium">{e.title}</p></li>)}{d.events.length === 0 && <li className="text-sm text-muted">Nothing scheduled.</li>}</ul></Card>
+        <Card tone="gray" className="p-5"><h2 className="text-base font-bold">Recent activity</h2>
           <ul className="mt-3 space-y-3">{d.activities.map((a, i) => <li key={i} className="flex gap-3 text-sm text-ink/90"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-royal-bright" /><span>{a.text}<span className="block text-xs text-muted">{shortDate(a.at)}</span></span></li>)}</ul></Card>
       </section>
     </>

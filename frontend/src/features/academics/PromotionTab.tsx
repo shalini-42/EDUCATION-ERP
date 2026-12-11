@@ -67,7 +67,7 @@ export function PromotionTab() {
   ]
   return (
     <div className="space-y-4">
-      <Card className="p-5">
+      <Card tone="accent" className="p-5">
         <h2 className="font-bold">Promotion rules</h2><p className="text-xs text-muted">A student is eligible when every rule is met. Anyone else is flagged for the class teacher to review.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-3"><FormField label="Minimum attendance (%)" inputMode="numeric" value={rule.att} onChange={(e) => setRule({ ...rule, att: e.target.value })} /><FormField label="Minimum overall score (%)" inputMode="numeric" value={rule.pct} onChange={(e) => setRule({ ...rule, pct: e.target.value })} /><FormField label="Subjects allowed below pass mark" inputMode="numeric" value={rule.failed} onChange={(e) => setRule({ ...rule, failed: e.target.value })} /></div>
         {ruleError && <p role="alert" className="mt-3 text-sm font-medium text-danger-ink">{ruleError}</p>}

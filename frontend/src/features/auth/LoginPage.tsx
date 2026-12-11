@@ -138,7 +138,7 @@ export function LoginPage() {
                 onClick={() => setShowPassword((previous) => !previous)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 aria-pressed={showPassword}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:bg-sky-soft hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:bg-sky-soft hover:text-royal-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal"
               >
                 {showPassword ? (
                   <EyeOff className="size-5" />
@@ -159,7 +159,7 @@ export function LoginPage() {
         <div className="flex items-center justify-between">
           <Link
             to="/forgot-password"
-            className="text-sm font-semibold text-royal hover:underline"
+            className="text-sm font-semibold text-royal-ink hover:underline"
           >
             Forgot password?
           </Link>

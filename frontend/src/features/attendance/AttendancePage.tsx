@@ -85,7 +85,7 @@ function MonthlyTab({ options }: { options: ReturnType<typeof useSectionOptions>
       </div>
       <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
         <Card><DataTable caption="Monthly attendance" rows={roster} columns={columns} onRowClick={(s) => setSelected(s.id)} emptyTitle="No students in this section" /></Card>
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <p className="mb-3 text-sm text-muted">Calendar for <span className="font-semibold text-ink">{chosen?.name ?? 'no student'}</span>. Select a row to change.</p>
           <AttendanceCalendar month={month} onMonthChange={setMonth} statusByDate={statusByDate} />
         </Card>
@@ -114,7 +114,7 @@ function ReportsTab({ options }: { options: ReturnType<typeof useSectionOptions>
         <Toolbar><h2 className="mr-auto font-bold">Class-wise attendance</h2><ExportButton onClick={() => downloadCsv('class-attendance.csv', rows.map((r) => ({ Class: r.label, Records: r.total, Absences: r.Absent, 'Attendance %': r.percent })))} /></Toolbar>
         <DataTable caption="Class-wise attendance" rows={rows} columns={columns} pageSize={10} />
       </Card>
-      <Card className="p-5">
+      <Card tone="accent" className="p-5">
         <h2 className="font-bold">Students below 85%</h2>
         <p className="text-xs text-muted">Late counts as attended. Last 30 school days.</p>
         <ul className="mt-3 divide-y divide-line">
@@ -138,7 +138,7 @@ function MyAttendance() {
     <>
       <PageHeader title="Attendance" description={`${student.name}. Last 30 school days.`} />
       <section className="grid gap-4 sm:grid-cols-3"><StatCard label="Attendance" value={`${t.percent}%`} icon={Percent} /><StatCard label="Days present" value={String(t.Present + t.Late)} icon={CalendarCheck} /><StatCard label="Days absent" value={String(t.Absent)} icon={CalendarX} /></section>
-      <Card className="max-w-xl p-5"><AttendanceCalendar month={month} onMonthChange={setMonth} statusByDate={statusByDate} /></Card>
+      <Card tone="accent" className="max-w-xl p-5"><AttendanceCalendar month={month} onMonthChange={setMonth} statusByDate={statusByDate} /></Card>
     </>
   )
 }

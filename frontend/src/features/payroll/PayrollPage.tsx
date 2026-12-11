@@ -164,9 +164,9 @@ function ReportsTab() {
   const chart = [...rows].reverse().map((r) => ({ month: format(parseISO(`${r.month}-01`), 'MMM yy'), net: Math.round(r.net / 1000) }))
   return (
     <div className="grid gap-4 xl:grid-cols-2">
-      <Card className="p-5"><h2 className="font-bold">Net pay by month</h2><p className="text-xs text-muted">₹ thousand</p>
-        <ResponsiveContainer width="100%" height={240}><BarChart data={chart} margin={{ left: -8, right: 8, top: 12 }}><CartesianGrid vertical={false} stroke="#E3EAF5" strokeDasharray="3 3" /><XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 12 }} /><Tooltip formatter={(v) => `₹${v}k`} contentStyle={{ borderRadius: 12, border: '1px solid #E3EAF5', fontSize: 12 }} /><Bar dataKey="net" name="Net pay" fill="#2456C5" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></Card>
-      <Card className="p-5"><h2 className="font-bold">By department, {latest && monthLabel(latest)}</h2>
+      <Card tone="accent" className="p-5"><h2 className="font-bold">Net pay by month</h2><p className="text-xs text-muted">₹ thousand</p>
+        <ResponsiveContainer width="100%" height={240}><BarChart data={chart} margin={{ left: -8, right: 8, top: 12 }}><CartesianGrid vertical={false} stroke="#E5EAF3" strokeDasharray="3 3" /><XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 12 }} /><Tooltip formatter={(v) => `₹${v}k`} contentStyle={{ borderRadius: 12, border: '1px solid #E5EAF3', fontSize: 12 }} /><Bar dataKey="net" name="Net pay" fill="#315EFB" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></Card>
+      <Card tone="accent" className="p-5"><h2 className="font-bold">By department, {latest && monthLabel(latest)}</h2>
         <table className="mt-3 w-full text-sm"><caption className="sr-only">Payroll by department</caption><thead><tr className="text-left text-xs text-muted"><th scope="col" className="py-2">Department</th><th scope="col">Staff</th><th scope="col" className="text-right">Net pay</th></tr></thead>
           <tbody className="divide-y divide-line">{byDept.map((d) => <tr key={d.id}><td className="py-2.5 font-semibold">{d.dept}</td><td>{d.staff}</td><td className="text-right">{formatINR(d.net)}</td></tr>)}</tbody></table>
       </Card>

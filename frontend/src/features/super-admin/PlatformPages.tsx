@@ -16,9 +16,9 @@ import { formatINR } from '@/lib/utils'
 import { useInstitutions, usePlans, usePlatform } from '@/hooks/useSchoolData'
 import { fmtDate } from './InstitutionsPage'
 
-const axis = { tickLine: false, axisLine: false, tick: { fill: '#718096', fontSize: 12 } } as const
-const tip = { contentStyle: { borderRadius: 12, border: '1px solid #E3EAF5', fontSize: 12 } }
-const shades = ['#153477', '#2456C5', '#3978EA', '#7EA6F2', '#B4CBF7']
+const axis = { tickLine: false, axisLine: false, tick: { fill: '#5B6B82', fontSize: 12 } } as const
+const tip = { contentStyle: { borderRadius: 12, border: '1px solid #E5EAF3', fontSize: 12 } }
+const shades = ['#153477', '#315EFB', '#5B83FF', '#7EA6F2', '#B4CBF7']
 
 function usePlatformStats() {
   const { records: inst } = useInstitutions(); const { records: plans } = usePlans()
@@ -45,13 +45,13 @@ export function PlatformDashboard() {
       </section>
       <section className="grid gap-4 lg:grid-cols-3">
         <ChartCard className="lg:col-span-2" title="MRR by plan" subtitle="₹ per month, paying active institutions only">
-          <ResponsiveContainer width="100%" height={240}><BarChart data={s.byPlan} margin={{ left: -4, right: 8 }}><CartesianGrid vertical={false} stroke="#E3EAF5" strokeDasharray="3 3" /><XAxis dataKey="plan" {...axis} /><YAxis {...axis} tickFormatter={(v) => `${v / 1000}k`} /><Tooltip {...tip} formatter={(v) => formatINR(Number(v))} /><Bar dataKey="mrr" name="MRR" fill="#2456C5" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
+          <ResponsiveContainer width="100%" height={240}><BarChart data={s.byPlan} margin={{ left: -4, right: 8 }}><CartesianGrid vertical={false} stroke="#E5EAF3" strokeDasharray="3 3" /><XAxis dataKey="plan" {...axis} /><YAxis {...axis} tickFormatter={(v) => `${v / 1000}k`} /><Tooltip {...tip} formatter={(v) => formatINR(Number(v))} /><Bar dataKey="mrr" name="MRR" fill="#315EFB" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
         </ChartCard>
-        <Card className="p-5"><h2 className="font-bold">Renewals due</h2>
-          <ul className="mt-3 divide-y divide-line">{s.expiring.map((i) => <li key={i.id} className="flex items-center justify-between py-2.5 text-sm"><Link to={`/institutions/${i.id}`} className="font-semibold text-royal hover:underline">{i.name}</Link><span className="text-xs text-muted">{daysLeft(i)}d</span></li>)}{s.expiring.length === 0 && <li className="py-3 text-sm text-muted">No renewals in the next 30 days.</li>}</ul></Card>
+        <Card tone="accent" className="p-5"><h2 className="font-bold">Renewals due</h2>
+          <ul className="mt-3 divide-y divide-line">{s.expiring.map((i) => <li key={i.id} className="flex items-center justify-between py-2.5 text-sm"><Link to={`/institutions/${i.id}`} className="font-semibold text-royal-ink hover:underline">{i.name}</Link><span className="text-xs text-muted">{daysLeft(i)}d</span></li>)}{s.expiring.length === 0 && <li className="py-3 text-sm text-muted">No renewals in the next 30 days.</li>}</ul></Card>
       </section>
-      <Card className="p-5"><h2 className="font-bold">Recently onboarded</h2>
-        <ul className="mt-3 divide-y divide-line">{recent.map((i) => <li key={i.id} className="flex items-center justify-between gap-3 py-3 text-sm"><div><Link to={`/institutions/${i.id}`} className="font-semibold text-royal hover:underline">{i.name}</Link><p className="text-xs text-muted">{i.city}, {i.state} · since {fmtDate(i.createdOn)}</p></div><StatusBadge tone={statusTone[i.status]}>{i.status}</StatusBadge></li>)}</ul></Card>
+      <Card tone="accent" className="p-5"><h2 className="font-bold">Recently onboarded</h2>
+        <ul className="mt-3 divide-y divide-line">{recent.map((i) => <li key={i.id} className="flex items-center justify-between gap-3 py-3 text-sm"><div><Link to={`/institutions/${i.id}`} className="font-semibold text-royal-ink hover:underline">{i.name}</Link><p className="text-xs text-muted">{i.city}, {i.state} · since {fmtDate(i.createdOn)}</p></div><StatusBadge tone={statusTone[i.status]}>{i.status}</StatusBadge></li>)}</ul></Card>
     </>
   )
 }
@@ -70,11 +70,11 @@ export function PlatformAnalyticsPage() {
         <StatCard label="Average per paying school" value={formatINR(Math.round(s.mrr / Math.max(1, s.byStatus[0].count)))} icon={Building2} /><StatCard label="Over plan limit" value={String(overLimit.length)} icon={AlertTriangle} hint="upsell candidates" />
       </section>
       <section className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Institutions over time" subtitle="Cumulative, by onboarding month"><ResponsiveContainer width="100%" height={240}><BarChart data={growth} margin={{ left: -20, right: 8 }}><CartesianGrid vertical={false} stroke="#E3EAF5" strokeDasharray="3 3" /><XAxis dataKey="month" {...axis} /><YAxis allowDecimals={false} {...axis} /><Tooltip {...tip} /><Bar dataKey="total" name="Institutions" fill="#3978EA" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></ChartCard>
+        <ChartCard title="Institutions over time" subtitle="Cumulative, by onboarding month"><ResponsiveContainer width="100%" height={240}><BarChart data={growth} margin={{ left: -20, right: 8 }}><CartesianGrid vertical={false} stroke="#E5EAF3" strokeDasharray="3 3" /><XAxis dataKey="month" {...axis} /><YAxis allowDecimals={false} {...axis} /><Tooltip {...tip} /><Bar dataKey="total" name="Institutions" fill="#5B83FF" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></ChartCard>
         <ChartCard title="Institutions by status"><div className="flex flex-col items-center gap-4 sm:flex-row"><ResponsiveContainer width="100%" height={220}><PieChart><Pie data={s.byStatus} dataKey="count" nameKey="status" innerRadius={55} outerRadius={90} paddingAngle={2} stroke="none">{s.byStatus.map((d, i) => <Cell key={d.status} fill={shades[i]} />)}</Pie><Tooltip {...tip} /></PieChart></ResponsiveContainer><ul className="w-full space-y-2 text-xs sm:w-40">{s.byStatus.map((d, i) => <li key={d.status} className="flex items-center gap-2 text-muted"><span className="size-2.5 rounded-full" style={{ background: shades[i] }} />{d.status}<span className="ml-auto font-semibold text-ink">{d.count}</span></li>)}</ul></div></ChartCard>
-        <ChartCard title="Students by state" subtitle="Top 6"><ResponsiveContainer width="100%" height={240}><BarChart data={byState} layout="vertical" margin={{ left: 20, right: 8 }}><CartesianGrid horizontal={false} stroke="#E3EAF5" strokeDasharray="3 3" /><XAxis type="number" {...axis} /><YAxis type="category" dataKey="state" width={110} {...axis} /><Tooltip {...tip} /><Bar dataKey="students" name="Students" fill="#2456C5" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></ChartCard>
-        <Card className="p-5"><h2 className="font-bold">Board mix</h2><ul className="mt-3 space-y-3">{byBoard.map((b) => <li key={b.board} className="text-sm"><div className="flex justify-between"><span className="font-semibold">{b.board}</span><span>{b.count}</span></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-sky-soft"><div className="h-full rounded-full bg-royal-bright" style={{ width: `${(b.count / Math.max(1, s.inst.length)) * 100}%` }} /></div></li>)}</ul>
-          {overLimit.length > 0 && <><h2 className="mt-5 font-bold">Over their plan limit</h2><ul className="mt-2 space-y-1.5 text-sm">{overLimit.map((i) => <li key={i.id}><Link to={`/institutions/${i.id}`} className="font-semibold text-royal hover:underline">{i.name}</Link> <span className="text-muted">({i.students.toLocaleString('en-IN')} students)</span></li>)}</ul></>}</Card>
+        <ChartCard title="Students by state" subtitle="Top 6"><ResponsiveContainer width="100%" height={240}><BarChart data={byState} layout="vertical" margin={{ left: 20, right: 8 }}><CartesianGrid horizontal={false} stroke="#E5EAF3" strokeDasharray="3 3" /><XAxis type="number" {...axis} /><YAxis type="category" dataKey="state" width={110} {...axis} /><Tooltip {...tip} /><Bar dataKey="students" name="Students" fill="#315EFB" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></ChartCard>
+        <Card tone="accent" className="p-5"><h2 className="font-bold">Board mix</h2><ul className="mt-3 space-y-3">{byBoard.map((b) => <li key={b.board} className="text-sm"><div className="flex justify-between"><span className="font-semibold">{b.board}</span><span>{b.count}</span></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-sky-soft"><div className="h-full rounded-full bg-royal-bright" style={{ width: `${(b.count / Math.max(1, s.inst.length)) * 100}%` }} /></div></li>)}</ul>
+          {overLimit.length > 0 && <><h2 className="mt-5 font-bold">Over their plan limit</h2><ul className="mt-2 space-y-1.5 text-sm">{overLimit.map((i) => <li key={i.id}><Link to={`/institutions/${i.id}`} className="font-semibold text-royal-ink hover:underline">{i.name}</Link> <span className="text-muted">({i.students.toLocaleString('en-IN')} students)</span></li>)}</ul></>}</Card>
       </section>
     </>
   )
@@ -98,7 +98,7 @@ export function PlatformSettingsPage() {
   return (
     <>
       <PageHeader title="Platform settings" description="SaaS configuration. These switches are saved in this browser and do not change any live system." />
-      <Card className="max-w-3xl space-y-5 p-6">
+      <Card tone="accent" className="max-w-3xl space-y-5 p-6">
         <div className="grid gap-4 sm:grid-cols-2"><FormField label="Product name" value={f.productName} onChange={(e) => setF({ ...f, productName: e.target.value })} /><FormField label="Support email" type="email" value={f.supportEmail} onChange={(e) => setF({ ...f, supportEmail: e.target.value })} /><FormField label="Default trial length (days)" inputMode="numeric" value={f.trial} onChange={(e) => setF({ ...f, trial: e.target.value })} /><FormField label="Supported boards (comma separated)" value={f.boards} onChange={(e) => setF({ ...f, boards: e.target.value })} /></div>
         <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-0.5 size-4 accent-royal" checked={f.signup} onChange={(e) => setF({ ...f, signup: e.target.checked })} /><span><b>Allow self sign-up</b><br /><span className="text-muted">When off, new institutions are created by the platform team.</span></span></label>
         <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-0.5 size-4 accent-royal" checked={f.maintenance} onChange={(e) => setF({ ...f, maintenance: e.target.checked })} /><span><b>Maintenance mode (simulated)</b><br /><span className="text-muted">Would show a maintenance notice to school users. It has no effect in this demo.</span></span></label>

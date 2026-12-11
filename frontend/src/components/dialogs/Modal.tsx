@@ -47,7 +47,7 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
             <h2 className="text-lg font-extrabold text-royal-deep">{title}</h2>
             {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-sky-soft hover:text-royal"><X className="size-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-sky-soft hover:text-royal-ink"><X className="size-5" /></button>
         </header>
         <div className="overflow-y-auto px-6 py-5">{children}</div>
         {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">{footer}</footer>}

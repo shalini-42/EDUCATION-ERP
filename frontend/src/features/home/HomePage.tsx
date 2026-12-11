@@ -1,4 +1,5 @@
 
+import { toneFor } from '@/lib/tones'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -80,7 +81,7 @@ export function HomePage() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="min-h-screen overflow-hidden bg-white text-ink">
+    <div className="min-h-screen overflow-hidden bg-page text-ink">
 
       {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-xl">
@@ -102,18 +103,18 @@ export function HomePage() {
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
-            <a href="#home" className="text-sm font-semibold text-royal">Home</a>
-            <a href="#features" className="text-sm font-medium text-muted transition hover:text-royal">Features</a>
-            <a href="#solutions" className="text-sm font-medium text-muted transition hover:text-royal">Solutions</a>
-            <a href="#about" className="text-sm font-medium text-muted transition hover:text-royal">About</a>
-            <a href="#contact" className="text-sm font-medium text-muted transition hover:text-royal">Contact</a>
+            <a href="#home" className="text-sm font-semibold text-royal-ink">Home</a>
+            <a href="#features" className="text-sm font-medium text-muted transition hover:text-royal-ink">Features</a>
+            <a href="#solutions" className="text-sm font-medium text-muted transition hover:text-royal-ink">Solutions</a>
+            <a href="#about" className="text-sm font-medium text-muted transition hover:text-royal-ink">About</a>
+            <a href="#contact" className="text-sm font-medium text-muted transition hover:text-royal-ink">Contact</a>
           </div>
 
           {/* Desktop authentication buttons */}
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               to="/login"
-              className="rounded-xl px-5 py-3 text-sm font-bold text-royal transition hover:bg-sky-soft"
+              className="rounded-xl px-5 py-3 text-sm font-bold text-royal-ink transition hover:bg-sky-soft"
             >
               Sign in
             </Link>
@@ -132,7 +133,7 @@ export function HomePage() {
             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="grid size-10 place-items-center rounded-xl border border-line text-royal lg:hidden"
+            className="grid size-10 place-items-center rounded-xl border border-line text-royal-ink lg:hidden"
           >
             {menuOpen ? <X /> : <Menu />}
           </button>
@@ -164,7 +165,7 @@ export function HomePage() {
                 <Link
                   to="/login"
                   onClick={closeMenu}
-                  className="rounded-xl border border-royal px-5 py-3 text-center text-sm font-bold text-royal transition hover:bg-sky-soft"
+                  className="rounded-xl border border-royal px-5 py-3 text-center text-sm font-bold text-royal-ink transition hover:bg-sky-soft"
                 >
                   Sign in
                 </Link>
@@ -186,7 +187,7 @@ export function HomePage() {
       <main>
 
         {/* Hero */}
-        <section id="home" className="relative isolate overflow-hidden bg-ice">
+        <section id="home" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eaf2ff_0%,#f3f6fc_100%)]">
           <div className="pointer-events-none absolute -right-40 -top-32 size-[520px] rounded-full bg-sky-deep/60 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-60 -left-40 size-[500px] rounded-full bg-blue-100/70 blur-3xl" />
 
@@ -194,15 +195,15 @@ export function HomePage() {
 
             <div>
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-royal/15 bg-white/80 px-4 py-2 shadow-card">
-                <Sparkles className="size-4 text-royal" />
-                <span className="text-xs font-bold tracking-wide text-royal">
+                <Sparkles className="size-4 text-royal-ink" />
+                <span className="text-xs font-bold tracking-wide text-royal-ink">
                   SMARTER EDUCATION MANAGEMENT
                 </span>
               </div>
 
               <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-royal-deep sm:text-5xl lg:text-6xl xl:text-7xl">
                 One platform.
-                <span className="mt-2 block text-royal">
+                <span className="mt-2 block text-royal-ink">
                   Every institution.
                 </span>
                 <span className="mt-2 block text-ink">
@@ -226,7 +227,7 @@ export function HomePage() {
 
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-xl border border-royal/20 bg-white px-7 py-4 text-sm font-bold text-royal transition hover:border-royal hover:bg-sky-soft"
+                  className="inline-flex items-center gap-2 rounded-xl border border-royal/20 bg-white px-7 py-4 text-sm font-bold text-royal-ink transition hover:border-royal hover:bg-sky-soft"
                 >
                   Discover Features <ArrowUpRight className="size-4" />
                 </a>
@@ -289,9 +290,9 @@ export function HomePage() {
                       return (
                         <div
                           key={item.label}
-                          className="rounded-2xl border border-line bg-ice/70 p-4"
+                          className={`surface-tint tone-${toneFor(item.label)} rounded-2xl border p-4`}
                         >
-                          <span className="grid size-9 place-items-center rounded-xl bg-white text-royal shadow-sm">
+                          <span className="grid size-9 place-items-center rounded-xl bg-[var(--tone-icon)] text-white shadow-sm">
                             <Icon className="size-4" />
                           </span>
 
@@ -348,7 +349,7 @@ export function HomePage() {
               </div>
 
               <div className="absolute -bottom-5 -right-2 hidden items-center gap-3 rounded-2xl border border-white bg-white p-3 shadow-lift sm:flex">
-                <span className="grid size-10 place-items-center rounded-xl bg-sky-soft text-royal">
+                <span className="grid size-10 place-items-center rounded-xl bg-sky-soft text-royal-ink">
                   <Clock3 className="size-5" />
                 </span>
 
@@ -362,11 +363,11 @@ export function HomePage() {
         </section>
 
         {/* Features */}
-        <section id="features" className="px-5 py-24 sm:px-8 lg:px-12">
+        <section id="features" className="bg-page px-5 py-24 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
 
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-extrabold tracking-[0.2em] text-royal">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-royal-ink">
                 EVERYTHING IN ONE PLACE
               </span>
 
@@ -401,7 +402,7 @@ export function HomePage() {
                       {feature.description}
                     </p>
 
-                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-royal">
+                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-royal-ink">
                       Explore module <ArrowUpRight className="size-3.5" />
                     </span>
                   </div>
@@ -412,11 +413,11 @@ export function HomePage() {
         </section>
 
         {/* Solutions */}
-        <section id="solutions" className="bg-ice px-5 py-24 sm:px-8 lg:px-12">
+        <section id="solutions" className="bg-[#f2edff]/60 px-5 py-24 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
 
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-xs font-extrabold tracking-[0.2em] text-royal">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-royal-ink">
                 BUILT FOR EDUCATION
               </span>
 
@@ -455,7 +456,7 @@ export function HomePage() {
               <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-card sm:p-10">
                 <div className="absolute -right-12 -top-12 size-52 rounded-full border-[30px] border-sky-soft" />
 
-                <Building2 className="size-10 text-royal" />
+                <Building2 className="size-10 text-royal-ink" />
 
                 <h3 className="mt-8 text-2xl font-extrabold text-royal-deep">
                   For Colleges
@@ -468,7 +469,7 @@ export function HomePage() {
 
                 <Link
                   to="/login"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-royal hover:underline"
+                  className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-royal-ink hover:underline"
                 >
                   Explore EDUCORE <ArrowRight className="size-4" />
                 </Link>
@@ -479,11 +480,11 @@ export function HomePage() {
         </section>
 
         {/* About and benefits */}
-        <section id="about" className="px-5 py-24 sm:px-8 lg:px-12">
+        <section id="about" className="bg-[#e9f8f0]/60 px-5 py-24 sm:px-8 lg:px-12">
           <div className="mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-2">
 
             <div>
-              <span className="text-xs font-extrabold tracking-[0.2em] text-royal">
+              <span className="text-xs font-extrabold tracking-[0.2em] text-royal-ink">
                 WHY EDUCORE ERP
               </span>
 
@@ -523,7 +524,7 @@ export function HomePage() {
         </section>
 
         {/* Final CTA */}
-        <section className="px-5 pb-24 sm:px-8 lg:px-12">
+        <section className="bg-[#e9f8f0]/60 px-5 pb-24 sm:px-8 lg:px-12">
           <div className="gloss-deep relative mx-auto max-w-[1440px] overflow-hidden rounded-[30px] px-7 py-16 text-center text-white shadow-lift sm:px-12 sm:py-20">
 
             <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full border-[45px] border-white/10" />
@@ -599,10 +600,10 @@ export function HomePage() {
             </h3>
 
             <div className="mt-5 flex flex-col gap-3 text-sm text-muted">
-              <a href="#home" className="hover:text-royal">Home</a>
-              <a href="#features" className="hover:text-royal">Features</a>
-              <a href="#solutions" className="hover:text-royal">Solutions</a>
-              <a href="#about" className="hover:text-royal">About EDUCORE</a>
+              <a href="#home" className="hover:text-royal-ink">Home</a>
+              <a href="#features" className="hover:text-royal-ink">Features</a>
+              <a href="#solutions" className="hover:text-royal-ink">Solutions</a>
+              <a href="#about" className="hover:text-royal-ink">About EDUCORE</a>
             </div>
           </div>
 
@@ -612,15 +613,15 @@ export function HomePage() {
             </h3>
 
             <div className="mt-5 flex flex-col gap-3 text-sm text-muted">
-              <Link to="/login" className="hover:text-royal">
+              <Link to="/login" className="hover:text-royal-ink">
                 Sign in
               </Link>
 
-              <Link to="/signup" className="hover:text-royal">
+              <Link to="/signup" className="hover:text-royal-ink">
                 Create an account
               </Link>
 
-              <Link to="/forgot-password" className="hover:text-royal">
+              <Link to="/forgot-password" className="hover:text-royal-ink">
                 Forgot password
               </Link>
             </div>

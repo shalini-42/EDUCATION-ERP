@@ -77,7 +77,7 @@ export function StudentsPage() {
           <FilterDropdown label="Status" value={status} onChange={setStatus} options={['Active', 'Transferred', 'Alumni', 'Inactive'].map((s) => ({ value: s, label: s }))} />
           {selected.length > 0 && (
             <div className="ml-auto flex items-center gap-2 text-sm">
-              <span className="font-semibold text-royal">{selected.length} selected</span>
+              <span className="font-semibold text-royal-ink">{selected.length} selected</span>
               <Button size="sm" variant="secondary" onClick={() => setBulkOpen(true)}>Change status</Button>
               <Button size="sm" variant="danger" onClick={() => setToDelete(selected)}>Delete</Button>
             </div>

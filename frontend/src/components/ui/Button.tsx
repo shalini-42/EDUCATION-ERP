@@ -9,7 +9,7 @@ const button = cva(
       variant: {
         primary: 'gloss text-white hover:brightness-110',
         secondary: 'border border-line bg-white text-ink shadow-card hover:border-royal-bright/50 hover:bg-sky-soft/60',
-        ghost: 'text-muted hover:bg-sky-soft hover:text-royal',
+        ghost: 'text-muted hover:bg-sky-soft hover:text-royal-ink',
         danger: 'bg-danger-solid text-white hover:brightness-110',
       },
       size: { sm: 'h-9 px-3 text-sm', md: 'h-10 px-4 text-sm', lg: 'h-12 px-6 text-base', icon: 'size-10' },

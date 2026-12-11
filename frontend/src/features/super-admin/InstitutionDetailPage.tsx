@@ -28,9 +28,9 @@ export function InstitutionDetailPage() {
       <Breadcrumbs items={[{ label: 'Institutions', to: '/institutions' }, { label: i.name }]} />
       <PageHeader title={i.name} description={`${i.code} · ${i.city}, ${i.state}`} actions={<Button onClick={() => setOpen(true)}><Pencil className="size-4" /> Edit</Button>} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="p-5"><h2 className="font-bold">Profile</h2>
+        <Card tone="accent" className="p-5"><h2 className="font-bold">Profile</h2>
           <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">{[['Board', i.board], ['Principal', i.principal], ['Email', i.email], ['Phone', i.phone], ['Students', i.students.toLocaleString('en-IN')], ['Staff', String(i.staff)], ['Onboarded', fmtDate(i.createdOn)]].map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="break-all font-semibold">{v}</dd></div>)}</dl></Card>
-        <Card className="p-5"><div className="flex items-center justify-between"><h2 className="font-bold">Subscription</h2><StatusBadge tone={statusTone[i.status]}>{i.status}</StatusBadge></div>
+        <Card tone="accent" className="p-5"><div className="flex items-center justify-between"><h2 className="font-bold">Subscription</h2><StatusBadge tone={statusTone[i.status]}>{i.status}</StatusBadge></div>
           <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">{[['Plan', plan?.name ?? 'Removed plan'], ['Price', plan ? `${formatINR(plan.pricePerMonth)} per month` : '—'], ['Starts', fmtDate(i.subscriptionStart)], ['Ends', fmtDate(i.subscriptionEnd)], ['Time left', left < 0 ? `Expired ${-left} days ago` : `${left} days`], ['Counted in MRR', formatINR(mrrOf(i, plans))]].map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
           {overLimit(i, plans) && <p role="alert" className="mt-3 rounded-xl bg-warning/15 px-3 py-2 text-sm font-medium text-warning-ink">Students exceed the plan limit of {plan?.studentLimit.toLocaleString('en-IN')}.</p>}
           <div className="mt-4 flex flex-wrap gap-2">

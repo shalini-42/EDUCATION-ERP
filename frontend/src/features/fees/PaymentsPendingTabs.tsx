@@ -31,7 +31,7 @@ export function PaymentsTab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [payments, q, mode, students])
   const columns: Column<FeePayment>[] = [
-    { key: 'r', header: 'Receipt', sortValue: (p) => p.receiptNo, render: (p) => <span className="font-semibold text-royal">{p.receiptNo}</span> },
+    { key: 'r', header: 'Receipt', sortValue: (p) => p.receiptNo, render: (p) => <span className="font-semibold text-royal-ink">{p.receiptNo}</span> },
     { key: 's', header: 'Student', sortValue: (p) => name(p.studentId), render: (p) => { const s = students.find((x) => x.id === p.studentId); return <div><p className="font-semibold">{name(p.studentId)}</p>{s && <p className="text-xs text-muted">{sectionLabel(s.classId, s.sectionId)}</p>}</div> } },
     { key: 'd', header: 'Date', sortValue: (p) => p.date, render: (p) => fmt(p.date) },
     { key: 'm', header: 'Mode', render: (p) => p.mode },

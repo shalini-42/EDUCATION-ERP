@@ -23,7 +23,7 @@ function MyResults() {
       <div className="grid gap-4 sm:grid-cols-2">
         {mine.map((e) => (
           <Link key={e.id} to={`/examinations/report/${e.id}/${student.id}`}>
-            <Card className="flex items-center gap-4 p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"><span className="gloss grid size-11 place-items-center rounded-xl text-white"><FileText className="size-5" /></span><div><p className="font-bold">{e.name}</p><StatusBadge>{e.type}</StatusBadge></div></Card>
+            <Card tone="accent" className="flex items-center gap-4 p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"><span className="gloss grid size-11 place-items-center rounded-xl text-white"><FileText className="size-5" /></span><div><p className="font-bold">{e.name}</p><StatusBadge>{e.type}</StatusBadge></div></Card>
           </Link>
         ))}
         {mine.length === 0 && <Card className="p-8 text-center text-sm text-muted sm:col-span-2">No results have been published yet.</Card>}

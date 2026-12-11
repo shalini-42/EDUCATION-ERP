@@ -124,9 +124,9 @@ export function LibraryReportsTab() {
         <StatCard label="Active borrowers" value={String(new Set(active.map((i) => `${i.memberType}${i.memberId}`)).size)} icon={Users} />
       </section>
       <div className="grid gap-4 xl:grid-cols-2">
-        <Card className="p-5"><h2 className="font-bold">Most borrowed titles</h2>
-          <ResponsiveContainer width="100%" height={240}><BarChart data={top} layout="vertical" margin={{ left: 20, right: 8 }}><CartesianGrid horizontal={false} stroke="#E3EAF5" strokeDasharray="3 3" /><XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 12 }} /><YAxis type="category" dataKey="title" width={130} tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 11 }} /><Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E3EAF5', fontSize: 12 }} /><Bar dataKey="loans" name="Loans" fill="#2456C5" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></Card>
-        <Card className="p-5"><h2 className="font-bold">Collection by category</h2>
+        <Card tone="accent" className="p-5"><h2 className="font-bold">Most borrowed titles</h2>
+          <ResponsiveContainer width="100%" height={240}><BarChart data={top} layout="vertical" margin={{ left: 20, right: 8 }}><CartesianGrid horizontal={false} stroke="#E5EAF3" strokeDasharray="3 3" /><XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 12 }} /><YAxis type="category" dataKey="title" width={130} tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 11 }} /><Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E5EAF3', fontSize: 12 }} /><Bar dataKey="loans" name="Loans" fill="#315EFB" radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer></Card>
+        <Card tone="accent" className="p-5"><h2 className="font-bold">Collection by category</h2>
           <table className="mt-3 w-full text-sm"><caption className="sr-only">Collection by category</caption><thead><tr className="text-left text-xs text-muted"><th scope="col" className="py-2">Category</th><th scope="col">Titles</th><th scope="col">Copies</th></tr></thead><tbody className="divide-y divide-line">{byCat.map((c) => <tr key={c.id}><td className="py-2.5 font-semibold">{c.name}</td><td>{c.titles}</td><td>{c.copies}</td></tr>)}</tbody></table></Card>
       </div>
     </div>

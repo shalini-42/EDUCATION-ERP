@@ -73,7 +73,7 @@ function ClassFees() {
     upsert.mutate([{ id: `fst_${cls.id}`, classId: cls.id, items: core.map((c) => ({ categoryId: c.id, amount: Number(draft[c.id]) })) }], { onSuccess: () => toast.success(`Fee structure saved for ${cls.name}`) })
   }
   return (
-    <Card className="p-5">
+    <Card tone="accent" className="p-5">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="font-bold">Class-wise fee structure</h2><p className="text-xs text-muted">Annual amounts, collected in 3 installments.</p></div><div className="w-48"><SelectField label="Class" value={cls.id} onChange={(e) => setClassId(e.target.value)} options={classes.map((c) => ({ value: c.id, label: c.name }))} /></div></div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{core.map((c) => <FormField key={c.id} label={`${c.name} (₹)`} inputMode="numeric" value={draft[c.id] ?? ''} onChange={(e) => setDraft({ ...draft, [c.id]: e.target.value })} />)}</div>
       {error && <p role="alert" className="mt-3 text-sm font-medium text-danger-ink">{error}</p>}
@@ -93,7 +93,7 @@ function LateFeeSettings() {
     upsert.mutate([{ id: settings.id, lateFeePerDay: Number(f.perDay), graceDays: Number(f.grace), lateFeeCap: Number(f.cap) }], { onSuccess: () => toast.success('Late fee rules saved') }); setError('')
   }
   return (
-    <Card className="p-5">
+    <Card tone="accent" className="p-5">
       <h2 className="font-bold">Late fee rules</h2><p className="text-xs text-muted">Charged per overdue installment after the grace period, up to the cap.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-3"><FormField label="Late fee per day (₹)" inputMode="numeric" value={f.perDay} onChange={(e) => setF({ ...f, perDay: e.target.value })} /><FormField label="Grace days" inputMode="numeric" value={f.grace} onChange={(e) => setF({ ...f, grace: e.target.value })} /><FormField label="Maximum per installment (₹)" inputMode="numeric" value={f.cap} onChange={(e) => setF({ ...f, cap: e.target.value })} /></div>
       {error && <p role="alert" className="mt-3 text-sm font-medium text-danger-ink">{error}</p>}

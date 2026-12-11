@@ -98,7 +98,7 @@ export function TimetablePage() {
                           <span className="block text-xs text-muted">{e.room}</span>
                         </button>
                       ) : canEdit && mode === 'class' ? (
-                        <button type="button" aria-label={`Add ${d} period ${p.n}`} onClick={() => open(d, p.n)} className="grid h-full min-h-[3.5rem] w-full place-items-center rounded-xl border border-dashed border-line text-muted hover:border-royal-bright hover:text-royal"><Plus className="size-4" /></button>
+                        <button type="button" aria-label={`Add ${d} period ${p.n}`} onClick={() => open(d, p.n)} className="grid h-full min-h-[3.5rem] w-full place-items-center rounded-xl border border-dashed border-line text-muted hover:border-royal-bright hover:text-royal-ink"><Plus className="size-4" /></button>
                       ) : <div className="min-h-[3.5rem]" />}
                     </td>
                   )

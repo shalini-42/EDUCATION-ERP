@@ -45,7 +45,7 @@ function ProfileTab() {
     setError(''); save({ ...f, name: f.name.trim(), logo }, 'School profile saved')
   }
   return (
-    <Card className="max-w-4xl space-y-5 p-6">
+    <Card tone="accent" className="max-w-4xl space-y-5 p-6">
       <ImageUploader value={logo} onChange={setLogo} label="School logo" />
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="School name" value={f.name} onChange={set('name')} /><FormField label="Tagline" value={f.tagline} onChange={set('tagline')} />
@@ -75,10 +75,10 @@ function AcademicTab() {
   }
   const current = years.find((y) => y.current)
   return (
-    <Card className="max-w-3xl space-y-5 p-6">
-      <p className="text-sm">Current academic year: <b>{current?.label ?? 'not set'}</b>. <Link to="/academics" className="font-semibold text-royal hover:underline">Manage academic years</Link></p>
+    <Card tone="accent" className="max-w-3xl space-y-5 p-6">
+      <p className="text-sm">Current academic year: <b>{current?.label ?? 'not set'}</b>. <Link to="/academics" className="font-semibold text-royal-ink hover:underline">Manage academic years</Link></p>
       <div className="grid gap-4 sm:grid-cols-2"><FormField label="School starts" type="time" value={f.startTime} onChange={(e) => setF({ ...f, startTime: e.target.value })} /><FormField label="School ends" type="time" value={f.endTime} onChange={(e) => setF({ ...f, endTime: e.target.value })} /></div>
-      <fieldset><legend className="mb-2 text-sm font-semibold">Working days</legend><div className="flex flex-wrap gap-2">{DAYS.map((d) => { const on = f.days.includes(d); return <label key={d} className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm font-semibold has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-royal-bright/20 ${on ? 'border-royal bg-sky-soft text-royal' : 'border-line text-muted'}`}><input type="checkbox" className="sr-only" checked={on} onChange={() => setF({ ...f, days: on ? f.days.filter((x) => x !== d) : [...f.days, d] })} />{d}</label> })}</div></fieldset>
+      <fieldset><legend className="mb-2 text-sm font-semibold">Working days</legend><div className="flex flex-wrap gap-2">{DAYS.map((d) => { const on = f.days.includes(d); return <label key={d} className={`cursor-pointer rounded-lg border px-3 py-1.5 text-sm font-semibold has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-royal-bright/20 ${on ? 'border-royal bg-sky-soft text-royal-ink' : 'border-line text-muted'}`}><input type="checkbox" className="sr-only" checked={on} onChange={() => setF({ ...f, days: on ? f.days.filter((x) => x !== d) : [...f.days, d] })} />{d}</label> })}</div></fieldset>
       <div className="grid gap-4 sm:grid-cols-4"><FormField label="Term 1 starts" type="date" value={f.t1s} onChange={(e) => setF({ ...f, t1s: e.target.value })} /><FormField label="Term 1 ends" type="date" value={f.t1e} onChange={(e) => setF({ ...f, t1e: e.target.value })} /><FormField label="Term 2 starts" type="date" value={f.t2s} onChange={(e) => setF({ ...f, t2s: e.target.value })} /><FormField label="Term 2 ends" type="date" value={f.t2e} onChange={(e) => setF({ ...f, t2e: e.target.value })} /></div>
       {error && <p role="alert" className="text-sm font-medium text-danger-ink">{error}</p>}
       <div className="flex justify-end"><Button onClick={submit}>Save academic settings</Button></div>
@@ -95,7 +95,7 @@ function ClassesTab() {
   useEffect(() => setCap(String(settings.defaultSectionCapacity)), [settings])
   const valid = () => { if (!/^\d+$/.test(cap) || Number(cap) < 10 || Number(cap) > 100) { setError('Capacity must be a whole number from 10 to 100.'); return false } setError(''); return true }
   return (
-    <Card className="max-w-2xl space-y-5 p-6">
+    <Card tone="accent" className="max-w-2xl space-y-5 p-6">
       <FormField label="Default seats per section" inputMode="numeric" value={cap} onChange={(e) => setCap(e.target.value)} error={error} />
       <p className="text-sm text-muted">New sections created in Classes & Sections use this capacity. You have {classes.length} classes and {classes.reduce((n, c) => n + c.sections.length, 0)} sections.</p>
       <div className="flex flex-wrap justify-end gap-2">
@@ -112,7 +112,7 @@ function NotificationsTab() {
   useEffect(() => setPrefs(settings.notifications), [settings])
   const toggle = (k: string, ch: 'email' | 'sms' | 'push') => setPrefs({ ...prefs, [k]: { ...prefs[k], [ch]: !prefs[k][ch] } })
   return (
-    <Card className="max-w-3xl p-6">
+    <Card tone="accent" className="max-w-3xl p-6">
       <p role="note" className="mb-4 rounded-xl bg-warning/15 px-4 py-2.5 text-sm font-medium text-warning-ink">Preferences are saved, but this demo does not send email, SMS or push notifications.</p>
       <table className="w-full text-sm"><caption className="sr-only">Notification preferences</caption><thead><tr className="text-left text-xs text-muted"><th scope="col" className="py-2">Event</th><th scope="col">Email</th><th scope="col">SMS</th><th scope="col">Push</th></tr></thead>
         <tbody className="divide-y divide-line">{NOTIFICATION_EVENTS.map(([k, label]) => <tr key={k}><th scope="row" className="py-3 text-left font-semibold">{label}</th>{(['email', 'sms', 'push'] as const).map((ch) => <td key={ch}><input type="checkbox" aria-label={`${label} by ${ch}`} className="size-4 accent-royal" checked={!!prefs[k]?.[ch]} onChange={() => toggle(k, ch)} /></td>)}</tr>)}</tbody></table>
@@ -149,7 +149,7 @@ function UsersTab() {
     <div className="space-y-4">
       <p role="note" className="rounded-xl bg-warning/15 px-4 py-2.5 text-sm font-medium text-warning-ink">Demo accounts. Changing these records does not change who can sign in to the demo, and passwords are not stored.</p>
       <Card><Toolbar><h2 className="mr-auto font-bold">Users</h2><Button onClick={() => setEditing('new')}><Plus className="size-4" /> Add user</Button></Toolbar><DataTable caption="User accounts" rows={records} columns={columns} pageSize={10} /></Card>
-      <Card className="p-5"><h2 className="font-bold">What each role can open</h2>
+      <Card tone="accent" className="p-5"><h2 className="font-bold">What each role can open</h2>
         <div className="mt-3 max-w-xs"><SelectField label="Role" placeholder="Choose a role" value={view} onChange={(e) => setView(e.target.value as Role | '')} options={(Object.keys(roleLabels) as Role[]).map((r) => ({ value: r, label: roleLabels[r] }))} /></div>
         {view && <ul className="mt-3 flex flex-wrap gap-2">{access.map((i) => <StatusBadge key={i.label}>{i.label}</StatusBadge>)}</ul>}</Card>
       <Modal open={!!editing} onClose={() => setEditing(null)} size="sm" title={editing === 'new' ? 'Add user' : 'Edit user'} footer={<><Button variant="secondary" onClick={() => setEditing(null)}>Cancel</Button><Button onClick={save}>Save</Button></>}>
@@ -166,12 +166,12 @@ function GeneralTab() {
   const resetAll = () => { Object.keys(localStorage).filter((k) => k.startsWith('educore.demo.') && k !== 'educore.demo.role').forEach((k) => localStorage.removeItem(k)); window.location.reload() }
   return (
     <div className="max-w-2xl space-y-4">
-      <Card className="space-y-4 p-6">
+      <Card tone="accent" className="space-y-4 p-6">
         <SelectField label="Date format" value={settings.dateFormat} onChange={(e) => save({ dateFormat: e.target.value as SchoolSettings['dateFormat'] }, 'Date format saved')} options={[{ value: 'dd MMM yyyy', label: '05 Dec 2026' }, { value: 'dd/MM/yyyy', label: '05/12/2026' }]} />
         <dl className="grid gap-3 text-sm sm:grid-cols-3">{[['Language', 'English'], ['Currency', 'Indian Rupee (₹)'], ['Time zone', 'India Standard Time']].map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}</dl>
         <p className="text-xs text-muted">The date format is saved as a preference. Most screens still show dates like 05 Dec 2026.</p>
       </Card>
-      <Card className="p-6"><h2 className="font-bold">Reset demo data</h2><p className="mt-1 text-sm text-muted">Clears everything saved in this browser (students, fees, settings and so on) and restores the original sample data. You stay signed in.</p><Button variant="danger" className="mt-4" onClick={() => setConfirm(true)}><RotateCcw className="size-4" /> Reset demo data</Button></Card>
+      <Card tone="accent" className="p-6"><h2 className="font-bold">Reset demo data</h2><p className="mt-1 text-sm text-muted">Clears everything saved in this browser (students, fees, settings and so on) and restores the original sample data. You stay signed in.</p><Button variant="danger" className="mt-4" onClick={() => setConfirm(true)}><RotateCcw className="size-4" /> Reset demo data</Button></Card>
       <ConfirmDialog open={confirm} title="Reset all demo data?" message="Every change you made in this demo is lost. This cannot be undone." confirmLabel="Reset" onCancel={() => setConfirm(false)} onConfirm={resetAll} />
     </div>
   )

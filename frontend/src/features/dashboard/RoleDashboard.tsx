@@ -80,7 +80,7 @@ export function RoleDashboard() {
   return (
     <>
       <PageHeader title={`${roleLabels[user!.role]} dashboard`} description={`Welcome, ${user!.name}. Figures come from the demo data in this browser.`} />
-      <Card className="p-5 sm:p-6">
+      <Card tone="accent" className="p-5 sm:p-6">
         <h2 className="text-base font-bold">{summary.title}</h2>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{summary.items.map((i) => <div key={i.label} className="rounded-xl bg-ice p-4"><dt className="text-sm text-muted">{i.label}</dt><dd className="mt-1 text-xl font-extrabold text-royal-deep">{i.value}</dd></div>)}</dl>
       </Card>

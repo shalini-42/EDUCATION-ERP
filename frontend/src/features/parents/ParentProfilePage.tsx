@@ -41,7 +41,7 @@ export function ParentProfilePage() {
       <Breadcrumbs items={[{ label: 'Parents', to: '/parents' }, { label: parent.name }]} />
       <PageHeader title={parent.name} description={`${parent.relation} · ${parent.occupation}`}
         actions={<><Button variant="secondary" onClick={() => { setStudentId(''); setLinkOpen(true) }}><Link2 className="size-4" /> Link a child</Button><Button onClick={() => setEditOpen(true)}><Pencil className="size-4" /> Edit</Button></>} />
-      <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
+      <Card tone="accent" className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
         <Avatar name={parent.name} size="lg" />
         <dl className="grid flex-1 gap-4 sm:grid-cols-3 text-sm">
           <div><dt className="flex items-center gap-1 text-xs text-muted"><Phone className="size-3" />Phone</dt><dd className="font-semibold">{parent.phone}</dd></div>
@@ -50,19 +50,19 @@ export function ParentProfilePage() {
         </dl>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <h2 className="font-bold">Children</h2>
           <ul className="mt-3 divide-y divide-line">
             {children.map((s) => (
               <li key={s.id} className="flex items-center justify-between gap-3 py-3">
-                <div><Link to={`/students/${s.id}`} className="font-semibold text-royal hover:underline">{s.name}</Link><p className="text-xs text-muted">{sectionLabel(s.classId, s.sectionId)} · {s.admissionNo}</p></div>
+                <div><Link to={`/students/${s.id}`} className="font-semibold text-royal-ink hover:underline">{s.name}</Link><p className="text-xs text-muted">{sectionLabel(s.classId, s.sectionId)} · {s.admissionNo}</p></div>
                 <Button size="sm" variant="ghost" onClick={() => { updateStudent.mutate({ id: s.id, patch: { parentIds: s.parentIds.filter((x) => x !== parent.id) } }); toast.success(`${s.name} unlinked`) }}>Unlink</Button>
               </li>
             ))}
             {children.length === 0 && <li className="py-3 text-sm text-muted">No children linked yet.</li>}
           </ul>
         </Card>
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <h2 className="font-bold">Communication history</h2>
           <p className="text-xs text-muted">Sample entries for the demo.</p>
           <ul className="mt-3 space-y-3">{history.map((h) => <li key={h.id} className="rounded-xl bg-ice px-4 py-3 text-sm"><p className="font-semibold">{h.title}</p><p className="text-xs text-muted">{h.date} · {h.channel}</p></li>)}</ul>

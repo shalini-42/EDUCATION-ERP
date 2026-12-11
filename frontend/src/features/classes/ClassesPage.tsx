@@ -81,7 +81,7 @@ export function ClassesPage() {
                       <span className="text-xs text-muted">{n} / {s.capacity}</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-sky-soft"><div className={cn('h-full rounded-full', n / s.capacity > 0.9 ? 'bg-warning' : 'bg-royal-bright')} style={{ width: `${Math.min(100, (n / s.capacity) * 100)}%` }} /></div>
-                    <button type="button" onClick={() => setAssign({ cls: c, sectionId: s.id, teacherId: s.teacherId ?? '' })} className="mt-1 inline-flex items-center gap-1 text-xs text-muted hover:text-royal"><UserCog className="size-3.5" />{teacherName(s.teacherId)}</button>
+                    <button type="button" onClick={() => setAssign({ cls: c, sectionId: s.id, teacherId: s.teacherId ?? '' })} className="mt-1 inline-flex items-center gap-1 text-xs text-muted hover:text-royal-ink"><UserCog className="size-3.5" />{teacherName(s.teacherId)}</button>
                   </li>
                 )
               })}

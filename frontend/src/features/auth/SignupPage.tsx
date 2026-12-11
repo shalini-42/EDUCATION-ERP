@@ -56,7 +56,7 @@ export function SignupPage() {
   return (
     <AuthLayout wide>
       <div className="mb-6">
-        <div className="mb-3 inline-flex items-center rounded-full border border-royal/15 bg-sky-soft px-3 py-1 text-xs font-bold text-royal">
+        <div className="mb-3 inline-flex items-center rounded-full border border-royal/15 bg-sky-soft px-3 py-1 text-xs font-bold text-royal-ink">
           EDUCORE ERP · Institution Registration
         </div>
 
@@ -169,7 +169,7 @@ export function SignupPage() {
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:bg-sky-soft hover:text-royal"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:bg-sky-soft hover:text-royal-ink"
               >
                 {showPassword ? (
                   <EyeOff className="size-5" />
@@ -204,7 +204,7 @@ export function SignupPage() {
                 aria-label={
                   showConfirmPassword ? 'Hide password' : 'Show password'
                 }
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:bg-sky-soft hover:text-royal"
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:bg-sky-soft hover:text-royal-ink"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="size-5" />
@@ -256,7 +256,7 @@ export function SignupPage() {
 
       <p className="mt-6 text-center text-sm text-muted">
         Already have an account?{' '}
-        <Link to="/login" className="font-bold text-royal hover:underline">
+        <Link to="/login" className="font-bold text-royal-ink hover:underline">
           Sign in
         </Link>
       </p>

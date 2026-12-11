@@ -53,13 +53,13 @@ function Board({ kinds, emptyTitle }: { kinds: AnnouncementKind[]; emptyTitle: s
       {rows.length === 0 ? <Card><EmptyState icon={Megaphone} title={emptyTitle} description="Nothing has been posted for you yet." /></Card> : (
         <ul className="grid gap-4 lg:grid-cols-2">
           {rows.map((a) => (
-            <li key={a.id}><Card className="h-full p-5">
+            <li key={a.id}><Card tone="accent" className="h-full p-5">
               <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0"><div className="flex flex-wrap items-center gap-2">{a.pinned && <Pin aria-label="Pinned" className="size-4 text-royal" />}<StatusBadge tone={kindTone[a.kind]}>{a.kind}</StatusBadge><StatusBadge>For {a.audience.toLowerCase()}</StatusBadge></div><h2 className="mt-2 font-bold text-ink">{a.title}</h2></div>
+                <div className="min-w-0"><div className="flex flex-wrap items-center gap-2">{a.pinned && <Pin aria-label="Pinned" className="size-4 text-royal-ink" />}<StatusBadge tone={kindTone[a.kind]}>{a.kind}</StatusBadge><StatusBadge>For {a.audience.toLowerCase()}</StatusBadge></div><h2 className="mt-2 font-bold text-ink">{a.title}</h2></div>
                 {post && <div className="flex shrink-0 gap-1"><Button size="icon" variant="ghost" aria-label={`Edit ${a.title}`} onClick={() => setEditing(a)}><Pencil className="size-4" /></Button><Button size="icon" variant="ghost" aria-label={`Delete ${a.title}`} onClick={() => setDel(a)}><Trash2 className="size-4 text-danger-ink" /></Button></div>}
               </div>
               <p className="mt-2 text-sm text-ink/80">{a.body}</p>
-              <p className="mt-3 flex items-center gap-3 text-xs text-muted">{a.eventDate && <span className="inline-flex items-center gap-1 font-semibold text-royal"><CalendarDays className="size-3.5" />{fmt(a.eventDate)}</span>}<span>Posted {fmt(a.date)} by {a.author}</span></p>
+              <p className="mt-3 flex items-center gap-3 text-xs text-muted">{a.eventDate && <span className="inline-flex items-center gap-1 font-semibold text-royal-ink"><CalendarDays className="size-3.5" />{fmt(a.eventDate)}</span>}<span>Posted {fmt(a.date)} by {a.author}</span></p>
             </Card></li>
           ))}
         </ul>
@@ -107,7 +107,7 @@ function Messages() {
     <div className="space-y-4">
       {post && <Toolbar><p className="mr-auto text-sm text-muted">Messages to parents, teachers and students. Demo only: they are logged here, not delivered.</p><Button onClick={() => { setF({ group: 'Parents', target: 'all', subject: '', body: '' }); setError(''); setOpen(true) }}><Send className="size-4" /> Compose message</Button></Toolbar>}
       {inbox.length === 0 ? <Card><EmptyState icon={Send} title="No messages" description="Messages sent to you will appear here." /></Card> : (
-        <ul className="space-y-3">{[...inbox].sort((a, b) => b.sentAt.localeCompare(a.sentAt)).map((m) => <li key={m.id}><Card className="p-5"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold">{m.subject}</h2><StatusBadge>To {m.toLabel} ({m.recipientIds.length})</StatusBadge></div><p className="mt-2 text-sm text-ink/80">{m.body}</p><p className="mt-2 text-xs text-muted">{fmt(m.sentAt)} · {m.author}</p></Card></li>)}</ul>
+        <ul className="space-y-3">{[...inbox].sort((a, b) => b.sentAt.localeCompare(a.sentAt)).map((m) => <li key={m.id}><Card tone="accent" className="p-5"><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold">{m.subject}</h2><StatusBadge>To {m.toLabel} ({m.recipientIds.length})</StatusBadge></div><p className="mt-2 text-sm text-ink/80">{m.body}</p><p className="mt-2 text-xs text-muted">{fmt(m.sentAt)} · {m.author}</p></Card></li>)}</ul>
       )}
       <Modal open={open} onClose={() => setOpen(false)} size="md" title="Compose message" footer={<><Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button><Button onClick={send}><Send className="size-4" /> Send (demo)</Button></>}>
         <div className="space-y-4">

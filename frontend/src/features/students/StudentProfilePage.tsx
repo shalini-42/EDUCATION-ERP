@@ -77,7 +77,7 @@ export function StudentProfilePage() {
           <Button onClick={() => setEditOpen(true)}><Pencil className="size-4" /> Edit</Button>
         </>} />
 
-      <Card className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
+      <Card tone="accent" className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center">
         <Avatar name={student.name} src={student.photo} size="lg" />
         <dl className="grid flex-1 gap-4 sm:grid-cols-4">
           {[['Class', sectionLabel(student.classId, student.sectionId)], ['Roll number', String(student.rollNo)], ['Date of birth', fmt(student.dob)], ['Admitted', fmt(student.admittedOn)]].map(([k, v]) => (
@@ -91,19 +91,19 @@ export function StudentProfilePage() {
 
       {tab === 'overview' && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card className="p-5">
+          <Card tone="accent" className="p-5">
             <h2 className="font-bold">Parents and guardians</h2>
             <ul className="mt-3 divide-y divide-line">
               {linked.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-3 py-3">
-                  <div><Link to={`/parents/${p.id}`} className="font-semibold text-royal hover:underline">{p.name}</Link><p className="text-xs text-muted">{p.relation} · {p.occupation}</p></div>
+                  <div><Link to={`/parents/${p.id}`} className="font-semibold text-royal-ink hover:underline">{p.name}</Link><p className="text-xs text-muted">{p.relation} · {p.occupation}</p></div>
                   <span className="text-sm text-muted">{p.phone}</span>
                 </li>
               ))}
               {linked.length === 0 && <li className="py-3 text-sm text-muted">No parent linked yet.</li>}
             </ul>
           </Card>
-          <Card className="p-5">
+          <Card tone="accent" className="p-5">
             <h2 className="font-bold">Address and contact</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div><dt className="text-xs text-muted">Address</dt><dd>{student.address}, {student.city} {student.pincode}</dd></div>
@@ -115,7 +115,7 @@ export function StudentProfilePage() {
       )}
 
       {tab === 'attendance' && (
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <div className="flex items-baseline justify-between"><h2 className="font-bold">Attendance history</h2><p className="text-sm font-semibold text-success-ink">{Math.round((totalPresent / totalDays) * 100)}% overall</p></div>
           <p className="text-xs text-muted">Sample data. Real daily attendance is built in Phase 3.</p>
           <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Monthly attendance, scrollable">
@@ -131,7 +131,7 @@ export function StudentProfilePage() {
       )}
 
       {tab === 'academic' && (
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <h2 className="font-bold">Academic history</h2>
           {student.academicHistory.length === 0 ? <p className="mt-3 text-sm text-muted">No earlier records. This student joined this year.</p> : (
             <ol className="mt-4 space-y-3">
@@ -147,11 +147,11 @@ export function StudentProfilePage() {
       )}
 
       {tab === 'documents' && (
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <h2 className="font-bold">Documents</h2>
           {student.documents.length === 0 ? <p className="mt-3 text-sm text-muted">No documents recorded. Add them with Edit.</p> : (
             <ul className="mt-3 space-y-2">
-              {student.documents.map((d, i) => <li key={`${d.name}-${i}`} className="flex items-center gap-2 rounded-lg bg-ice px-3 py-2 text-sm"><FileText className="size-4 text-royal" />{d.name}<span className="ml-auto text-xs text-muted">{Math.max(1, Math.round(d.size / 1024))} KB</span></li>)}
+              {student.documents.map((d, i) => <li key={`${d.name}-${i}`} className="flex items-center gap-2 rounded-lg bg-ice px-3 py-2 text-sm"><FileText className="size-4 text-royal-ink" />{d.name}<span className="ml-auto text-xs text-muted">{Math.max(1, Math.round(d.size / 1024))} KB</span></li>)}
             </ul>
           )}
         </Card>

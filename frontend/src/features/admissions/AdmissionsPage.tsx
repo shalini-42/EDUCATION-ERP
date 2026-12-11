@@ -90,7 +90,7 @@ export function AdmissionsPage() {
       </section>
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'Application', label: 'Applications' }, { value: 'Enquiry', label: 'Enquiries' }, { value: 'Reports', label: 'Reports' }]} />
       {tab === 'Reports' ? (
-        <Card className="p-5">
+        <Card tone="accent" className="p-5">
           <h2 className="font-bold">Admission report</h2>
           <p className="text-xs text-muted">Applications and enquiries by class, plus outcomes.</p>
           <div className="mt-4 grid gap-6 lg:grid-cols-2">
@@ -137,7 +137,7 @@ export function AdmissionsPage() {
               {[['Gender', detail.gender], ['Date of birth', fmt(detail.dob)], ['Guardian', detail.guardianName], ['Phone', detail.phone], ['Email', detail.email], ['Applied on', fmt(detail.appliedOn)]].map(([k, v]) => <div key={k}><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
             </dl>
             {detail.notes && <p className="rounded-xl bg-ice p-3">{detail.notes}</p>}
-            <div><p className="mb-1 text-xs text-muted">Documents</p>{detail.documents.length ? detail.documents.map((d) => <p key={d.name} className="flex items-center gap-2"><FileText className="size-4 text-royal" />{d.name}</p>) : <p className="text-muted">No documents attached.</p>}</div>
+            <div><p className="mb-1 text-xs text-muted">Documents</p>{detail.documents.length ? detail.documents.map((d) => <p key={d.name} className="flex items-center gap-2"><FileText className="size-4 text-royal-ink" />{d.name}</p>) : <p className="text-muted">No documents attached.</p>}</div>
           </div>
         )}
       </Modal>

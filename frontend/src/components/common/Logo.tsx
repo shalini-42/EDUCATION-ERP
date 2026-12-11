@@ -10,7 +10,7 @@ export function Logo({ light = false, compact = false }: { light?: boolean; comp
       {!compact && (
         <span className="leading-none">
           <span className={cn('block text-lg font-extrabold tracking-tight', light ? 'text-white' : 'text-royal-deep')}>EDUCORE</span>
-          <span className={cn('block pt-1 text-[11px] font-semibold tracking-[0.18em]', light ? 'text-white/80' : 'text-royal')}>ERP</span>
+          <span className={cn('block pt-1 text-[11px] font-semibold tracking-[0.18em]', light ? 'text-white/80' : 'text-royal-ink')}>ERP</span>
         </span>
       )}
     </div>

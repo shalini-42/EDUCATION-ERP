@@ -10,7 +10,7 @@ import { visibleTo } from '@/lib/communication'
 import { format, parseISO } from 'date-fns'
 import { usePopover } from '@/hooks/usePopover'
 
-const iconBtn = 'relative grid size-10 place-items-center rounded-xl text-muted transition-colors hover:bg-sky-soft hover:text-royal'
+const iconBtn = 'relative grid size-10 place-items-center rounded-xl text-muted transition-colors hover:bg-sky-soft hover:text-royal-ink'
 
 function NotificationPanel() {
   const { open, setOpen, ref } = usePopover()
@@ -77,7 +77,7 @@ export function AppHeader({ onMenu }: { onMenu: () => void }) {
   const { settings } = useSchoolSettings()
   const [helpOpen, setHelpOpen] = useState(false)
   return (
-    <header className="glass print:hidden sticky top-0 z-30 flex w-full min-w-0 h-16 items-center gap-4 border-b border-line px-4 sm:px-6">
+    <header className="print:hidden sticky top-0 z-30 flex w-full min-w-0 h-16 items-center gap-4 border-b border-line bg-white px-4 shadow-[0_1px_0_rgb(30_41_59/0.02)] sm:px-6">
       <button type="button" onClick={onMenu} aria-label="Open menu" className={`${iconBtn} lg:hidden`}><Menu className="size-5" /></button>
       <div className="hidden min-w-0 md:block">
         <p className="truncate text-sm font-bold text-royal-deep">{settings.name}</p>

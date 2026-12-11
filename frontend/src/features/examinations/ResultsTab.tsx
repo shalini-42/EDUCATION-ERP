@@ -73,7 +73,7 @@ export function PerformanceTab() {
       {picker}
       {bySubject.length === 0 ? <Card className="p-8 text-center text-sm text-muted">No marks entered for this selection yet.</Card> : (
         <div className="grid gap-4 xl:grid-cols-2">
-          <Card className="p-5">
+          <Card tone="accent" className="p-5">
             <h2 className="font-bold">Subject-wise performance</h2>
             <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Subject-wise performance, scrollable">
               <table className="w-full min-w-[420px] text-sm">
@@ -83,15 +83,15 @@ export function PerformanceTab() {
               </table>
             </div>
           </Card>
-          <Card className="p-5">
+          <Card tone="accent" className="p-5">
             <h2 className="font-bold">Grade distribution</h2>
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={dist} margin={{ left: -20, right: 8, top: 12 }}>
-                <CartesianGrid vertical={false} stroke="#E3EAF5" strokeDasharray="3 3" />
-                <XAxis dataKey="grade" tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 12 }} />
-                <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#718096', fontSize: 12 }} />
-                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E3EAF5', fontSize: 12 }} />
-                <Bar dataKey="students" name="Students" fill="#2456C5" radius={[6, 6, 0, 0]} />
+                <CartesianGrid vertical={false} stroke="#E5EAF3" strokeDasharray="3 3" />
+                <XAxis dataKey="grade" tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 12 }} />
+                <YAxis allowDecimals={false} tickLine={false} axisLine={false} tick={{ fill: '#5B6B82', fontSize: 12 }} />
+                <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E5EAF3', fontSize: 12 }} />
+                <Bar dataKey="students" name="Students" fill="#315EFB" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </Card>

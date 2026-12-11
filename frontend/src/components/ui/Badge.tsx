@@ -5,10 +5,10 @@ import { cn } from '@/lib/utils'
 const badge = cva('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold', {
   variants: {
     tone: {
-      neutral: 'bg-sky-soft text-royal',
-      success: 'bg-success/10 text-success-ink',
-      warning: 'bg-warning/15 text-warning-ink',
-      danger: 'bg-danger/10 text-danger-ink',
+      neutral: 'bg-sky-soft text-royal-ink',
+      success: 'bg-[#e0f5ea] text-success-ink',
+      warning: 'bg-[#fdefd6] text-warning-ink',
+      danger: 'bg-[#fde7e7] text-danger-ink',
     },
   },
   defaultVariants: { tone: 'neutral' },

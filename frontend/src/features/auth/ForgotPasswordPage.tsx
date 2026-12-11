@@ -18,7 +18,7 @@ export function ForgotPasswordPage() {
           <span className="gloss mx-auto grid size-14 place-items-center rounded-2xl text-white"><MailCheck className="size-6" /></span>
           <h2 className="mt-5 text-2xl font-extrabold text-royal-deep">Check your email</h2>
           <p className="mt-2 text-sm text-muted">This is a demo, so no email was sent. In the real product you would receive a reset link here.</p>
-          <Link to="/reset-password" className="mt-6 inline-block text-sm font-semibold text-royal hover:underline">Preview the reset screen</Link>
+          <Link to="/reset-password" className="mt-6 inline-block text-sm font-semibold text-royal-ink hover:underline">Preview the reset screen</Link>
         </div>
       ) : (
         <>
@@ -28,7 +28,7 @@ export function ForgotPasswordPage() {
             <FormField label="Email" type="email" autoComplete="email" error={errors.email?.message} {...register('email')} />
             <Button type="submit" size="lg" className="w-full">Send reset link</Button>
           </form>
-          <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-royal hover:underline">Back to sign in</Link>
+          <Link to="/login" className="mt-5 inline-block text-sm font-semibold text-royal-ink hover:underline">Back to sign in</Link>
         </>
       )}
     </AuthLayout>

@@ -60,7 +60,7 @@ export function CertificatesPage() {
     setOpen(false)
   }
   const columns: Column<CertificateRecord>[] = [
-    { key: 'n', header: 'Certificate', sortValue: (r) => r.certNo, render: (r) => <div><p className="font-semibold text-royal">{r.certNo}</p><StatusBadge>{r.type}</StatusBadge></div> },
+    { key: 'n', header: 'Certificate', sortValue: (r) => r.certNo, render: (r) => <div><p className="font-semibold text-royal-ink">{r.certNo}</p><StatusBadge>{r.type}</StatusBadge></div> },
     { key: 's', header: 'Student', sortValue: (r) => studentOf(r.studentId)?.name ?? '', render: (r) => { const s = studentOf(r.studentId); return <div><p className="font-semibold">{s?.name ?? 'Former student'}</p>{s && <p className="text-xs text-muted">{sectionLabel(s.classId, s.sectionId)}</p>}</div> } },
     { key: 'd', header: 'Issued', sortValue: (r) => r.issuedOn, render: (r) => format(parseISO(r.issuedOn), 'dd MMM yyyy') },
     { key: 'p', header: 'Purpose', render: (r) => r.purpose || '—' },

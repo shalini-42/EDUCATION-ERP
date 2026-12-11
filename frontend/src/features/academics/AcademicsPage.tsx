@@ -134,7 +134,7 @@ function SubjectsTab() {
               {classes.map((c) => {
                 const on = classIds.includes(c.id)
                 return (
-                  <label key={c.id} className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-royal-bright/20 ${on ? 'border-royal bg-sky-soft text-royal' : 'border-line text-muted hover:border-royal-bright/50'}`}>
+                  <label key={c.id} className={`cursor-pointer rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-royal-bright/20 ${on ? 'border-royal bg-sky-soft text-royal-ink' : 'border-line text-muted hover:border-royal-bright/50'}`}>
                     <input type="checkbox" className="sr-only" checked={on} onChange={() => setClassIds(on ? classIds.filter((x) => x !== c.id) : [...classIds, c.id])} />{c.name}
                   </label>
                 )
