@@ -1,3 +1,4 @@
+import { FeesSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { format, parseISO } from 'date-fns'
@@ -46,6 +47,7 @@ export function FeesPage() {
   return (
     <>
       <PageHeader title="Fees" description="Collect fees, issue receipts and track pending balances. Payments are simulated and no money is processed." />
+      <FeesSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'collection', label: 'Collection' }, { value: 'payments', label: 'Payments and receipts' }, { value: 'pending', label: 'Pending fees' }, { value: 'structures', label: 'Categories and structures' }, { value: 'reports', label: 'Reports' }]} />
       {tab === 'collection' && <CollectionTab />}
       {tab === 'payments' && <PaymentsTab />}

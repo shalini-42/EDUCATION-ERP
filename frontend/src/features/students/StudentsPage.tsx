@@ -1,6 +1,7 @@
+import { StudentsSummary } from '@/features/summaries/ModuleSummaries'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { MapPin, Pencil, Phone, Plus, Trash2, Users } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Avatar, ExportButton, FilterDropdown, SearchInput, Toolbar } from '@/components/common/Controls'
 import { useToast } from '@/components/common/Toast'
@@ -12,7 +13,10 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DataTable, type Column } from '@/components/tables/DataTable'
 import { SelectField } from '@/components/ui/Input'
 import { downloadCsv } from '@/lib/csv'
-import { useClassLookup, useStudents } from '@/hooks/useSchoolData'
+import { useClassLookup, useParents, useStudents } from '@/hooks/useSchoolData'
+import { DirectoryCard, ViewToggle, type DirectoryView } from '@/components/common/DirectoryCard'
+import { EmptyState } from '@/components/common/EmptyState'
+import { GraduationCap } from 'lucide-react'
 import type { Student, StudentStatus } from '@/types/school'
 import { StudentFormModal, type StudentDraft } from './StudentFormModal'
 
@@ -23,6 +27,8 @@ export function StudentsPage() {
   const toast = useToast()
   const { records, create, update, remove } = useStudents()
   const { classes, sectionLabel } = useClassLookup()
+  const { records: parents } = useParents()
+  const [view, setView] = useState<DirectoryView>('table')
   const [q, setQ] = useState('')
   const [classId, setClassId] = useState('')
   const [status, setStatus] = useState('')
@@ -70,21 +76,39 @@ export function StudentsPage() {
     <>
       <PageHeader title="Students" description="Everyone enrolled at the school, with class, contact and status."
         actions={<><ExportButton onClick={exportCsv} disabled={rows.length === 0} /><Button onClick={() => { setEditing(undefined); setFormOpen(true) }}><Plus className="size-4" /> Add student</Button></>} />
+      <StudentsSummary />
       <Card>
         <Toolbar>
           <SearchInput value={q} onChange={setQ} placeholder="Search by name or admission no." />
           <FilterDropdown label="Class" value={classId} onChange={setClassId} options={classes.map((c) => ({ value: c.id, label: c.name }))} />
           <FilterDropdown label="Status" value={status} onChange={setStatus} options={['Active', 'Transferred', 'Alumni', 'Inactive'].map((s) => ({ value: s, label: s }))} />
-          {selected.length > 0 && (
-            <div className="ml-auto flex items-center gap-2 text-sm">
+          <ViewToggle value={view} onChange={(v) => { setView(v); setSelected([]) }} />
+          {view === 'table' && selected.length > 0 && (
+            <div className="flex items-center gap-2 text-sm">
               <span className="font-semibold text-royal-ink">{selected.length} selected</span>
               <Button size="sm" variant="secondary" onClick={() => setBulkOpen(true)}>Change status</Button>
               <Button size="sm" variant="danger" onClick={() => setToDelete(selected)}>Delete</Button>
             </div>
           )}
         </Toolbar>
-        <DataTable caption="Students" rows={rows} columns={columns} selectable selected={selected} onSelectedChange={setSelected} onRowClick={(s) => navigate(`/students/${s.id}`)}
-          emptyTitle="No students match" emptyDescription="Clear the search or filters, or add a new student." />
+        {view === 'table' ? (
+          <DataTable caption="Students" rows={rows} columns={columns} selectable selected={selected} onSelectedChange={setSelected} onRowClick={(s) => navigate(`/students/${s.id}`)}
+            emptyTitle="No students match" emptyDescription="Clear the search or filters, or add a new student." />
+        ) : rows.length === 0 ? (
+          <EmptyState icon={GraduationCap} title="No students match" description="Clear the search or filters, or add a new student." />
+        ) : (
+          <ul aria-label="Student directory" className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
+            {rows.map((s) => (
+              <DirectoryCard key={s.id} name={s.name} photo={s.photo} subtitle={`${s.admissionNo} · Roll ${s.rollNo}`} onOpen={() => navigate(`/students/${s.id}`)}
+                badge={<StatusBadge tone={statusTone[s.status]}>{s.status}</StatusBadge>}
+                details={[{ icon: MapPin, text: sectionLabel(s.classId, s.sectionId) }, { icon: Users, text: parents.find((p) => s.parentIds.includes(p.id))?.name ?? 'Parent not linked' }, { icon: Phone, text: s.phone }]}
+                actions={<>
+                  <Button size="icon" variant="ghost" aria-label={`Edit ${s.name}`} onClick={() => { setEditing(s); setFormOpen(true) }}><Pencil className="size-4" /></Button>
+                  <Button size="icon" variant="ghost" aria-label={`Delete ${s.name}`} onClick={() => setToDelete([s.id])}><Trash2 className="size-4 text-danger-ink" /></Button>
+                </>} />
+            ))}
+          </ul>
+        )}
       </Card>
 
       <StudentFormModal open={formOpen} onClose={() => setFormOpen(false)} student={editing} onSave={save} />

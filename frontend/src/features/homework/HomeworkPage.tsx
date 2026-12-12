@@ -1,3 +1,4 @@
+import { HomeworkSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -91,6 +92,7 @@ export function HomeworkPage() {
     <>
       <PageHeader title="Homework" description={isLearner ? 'Homework set for your class.' : 'Assign homework, track submissions and give feedback.'}
         actions={canAssign ? <Button onClick={() => setFormOpen(true)}><Plus className="size-4" /> Assign homework</Button> : undefined} />
+      <HomeworkSummary />
       <Card>
         <Toolbar>
           <SearchInput value={q} onChange={setQ} placeholder="Search homework" />

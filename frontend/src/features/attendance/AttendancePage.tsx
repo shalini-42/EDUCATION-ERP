@@ -1,3 +1,4 @@
+import { AttendanceSummary } from '@/features/summaries/ModuleSummaries'
 import { useMemo, useState } from 'react'
 import { format, startOfMonth } from 'date-fns'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -137,6 +138,7 @@ function MyAttendance() {
   return (
     <>
       <PageHeader title="Attendance" description={`${student.name}. Last 30 school days.`} />
+      <AttendanceSummary />
       <section className="grid gap-4 sm:grid-cols-3"><StatCard label="Attendance" value={`${t.percent}%`} icon={Percent} /><StatCard label="Days present" value={String(t.Present + t.Late)} icon={CalendarCheck} /><StatCard label="Days absent" value={String(t.Absent)} icon={CalendarX} /></section>
       <Card tone="accent" className="max-w-xl p-5"><AttendanceCalendar month={month} onMonthChange={setMonth} statusByDate={statusByDate} /></Card>
     </>
@@ -152,6 +154,7 @@ export function AttendancePage() {
   return (
     <>
       <PageHeader title="Attendance" description={user?.role === 'principal' ? 'Review attendance across the school. The principal view is read-only.' : 'Mark daily attendance and review it by month, class and staff.'} />
+      <AttendanceSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'mark', label: 'Daily attendance' }, { value: 'monthly', label: 'Monthly and calendar' }, { value: 'staff', label: 'Staff attendance' }, { value: 'reports', label: 'Reports' }]} />
       {tab === 'mark' && <MarkTab options={options} />}
       {tab === 'monthly' && <MonthlyTab options={options} />}

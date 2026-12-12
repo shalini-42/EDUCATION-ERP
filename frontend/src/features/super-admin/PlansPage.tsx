@@ -1,3 +1,4 @@
+import { PlansSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { addMonths, format, parseISO } from 'date-fns'
 import { Check, Pencil, Plus, Trash2 } from 'lucide-react'
@@ -111,6 +112,7 @@ export function PlansPage() {
   return (
     <>
       <PageHeader title="Plans and subscriptions" description="Define plans, then manage each institution’s subscription." />
+      <PlansSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'plans', label: 'Subscription plans' }, { value: 'subscriptions', label: 'Subscription management' }]} />
       {tab === 'plans' ? <PlansTab /> : <SubscriptionsTab />}
     </>

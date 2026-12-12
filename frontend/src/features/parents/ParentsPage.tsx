@@ -1,3 +1,4 @@
+import { ParentsSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -78,6 +79,7 @@ export function ParentsPage() {
       <PageHeader title="Parents" description="Parent and guardian contacts, linked to their children."
         actions={<><ExportButton disabled={rows.length === 0} onClick={() => downloadCsv('parents.csv', rows.map((p) => ({ Name: p.name, Relation: p.relation, Phone: p.phone, Email: p.email, Occupation: p.occupation, Children: childCount(p.id) })))} />
           <Button onClick={() => { setEditing(undefined); setFormOpen(true) }}><Plus className="size-4" /> Add parent</Button></>} />
+      <ParentsSummary />
       <Card>
         <Toolbar><SearchInput value={q} onChange={setQ} placeholder="Search name, phone or email" /></Toolbar>
         <DataTable caption="Parents" rows={rows} columns={columns} onRowClick={(p) => navigate(`/parents/${p.id}`)} emptyTitle="No parents match" />

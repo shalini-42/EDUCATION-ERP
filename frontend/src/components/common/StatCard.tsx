@@ -15,10 +15,11 @@ export interface StatCardProps {
 
 export function StatCard({ label, value, icon: Icon, trend, hint, tone }: StatCardProps) {
   return (
-    <Card tone={tone ?? toneFor(label)} className="p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
-      <div className="flex items-start justify-between gap-3">
+    <Card tone={tone ?? toneFor(label)} className="relative overflow-hidden p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
+      <span aria-hidden className="absolute -bottom-10 -right-8 size-28 rounded-full bg-[var(--tone-icon)] opacity-10" />
+      <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-muted">{label}</p>
+          <p className="text-sm font-medium text-muted">{label}</p>
           <p className="mt-2 text-2xl font-extrabold tracking-tight text-ink">{value}</p>
         </div>
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--tone-icon)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_6px_14px_-6px_var(--tone-icon)]"><Icon className="size-5" aria-hidden /></span>

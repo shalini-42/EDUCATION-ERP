@@ -1,9 +1,10 @@
+import { StaffSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Briefcase, Mail, Pencil, Phone, Plus, Trash2 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { Avatar, ExportButton, FilterDropdown, SearchInput, Toolbar } from '@/components/common/Controls'
 import { useToast } from '@/components/common/Toast'
@@ -16,7 +17,9 @@ import { Modal } from '@/components/dialogs/Modal'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DataTable, type Column } from '@/components/tables/DataTable'
 import { downloadCsv } from '@/lib/csv'
-import { useStaff } from '@/hooks/useSchoolData'
+import { useClassLookup, useStaff, useSubjects, useTimetable } from '@/hooks/useSchoolData'
+import { DirectoryCard, ViewToggle, type DirectoryView } from '@/components/common/DirectoryCard'
+import { EmptyState } from '@/components/common/EmptyState'
 import type { Doc, StaffMember } from '@/types/school'
 
 export const departments = ['Teaching', 'Administration', 'Accounts', 'HR', 'Library', 'Transport', 'Support', 'Health', 'IT']
@@ -70,6 +73,18 @@ export function StaffPage() {
   const navigate = useNavigate()
   const toast = useToast()
   const { records, create, update, remove } = useStaff()
+  const { records: timetable } = useTimetable()
+  const { records: subjects } = useSubjects()
+  const { sectionLabel } = useClassLookup()
+  const [view, setView] = useState<DirectoryView>('table')
+  // Assigned subjects and sections come from the timetable records, so they are always the real allocation.
+  const assignment = (id: string) => {
+    const slots = timetable.filter((t) => t.teacherId === id)
+    return {
+      subjects: [...new Set(slots.map((t) => subjects.find((s) => s.id === t.subjectId)?.name).filter((n): n is string => !!n))],
+      sections: [...new Set(slots.map((t) => sectionLabel(t.classId, t.sectionId)))],
+    }
+  }
   const [q, setQ] = useState('')
   const [dept, setDept] = useState('')
   const [status, setStatus] = useState('')
@@ -93,13 +108,35 @@ export function StaffPage() {
   return (
     <>
       <PageHeader title="Staff" description="Teaching and non-teaching staff directory." actions={<><ExportButton disabled={rows.length === 0} onClick={() => downloadCsv('staff.csv', rows.map((s) => ({ 'Emp no': s.empNo, Name: s.name, Department: s.department, Designation: s.designation, Phone: s.phone, Email: s.email, Joined: s.joiningDate, Status: s.status })))} /><Button onClick={() => { setEditing(undefined); setOpen(true) }}><Plus className="size-4" /> Add staff</Button></>} />
+      <StaffSummary />
       <Card>
         <Toolbar>
           <SearchInput value={q} onChange={setQ} placeholder="Search name, ID or designation" />
           <FilterDropdown label="Department" value={dept} onChange={setDept} options={departments.map((d) => ({ value: d, label: d }))} />
+          <ViewToggle value={view} onChange={setView} />
           <FilterDropdown label="Status" value={status} onChange={setStatus} options={['Active', 'On Leave', 'Resigned'].map((d) => ({ value: d, label: d }))} />
         </Toolbar>
-        <DataTable caption="Staff directory" rows={rows} columns={columns} onRowClick={(s) => navigate(`/staff/${s.id}`)} emptyTitle="No staff match" />
+        {view === 'table' ? (
+          <DataTable caption="Staff directory" rows={rows} columns={columns} onRowClick={(s) => navigate(`/staff/${s.id}`)} emptyTitle="No staff match" />
+        ) : rows.length === 0 ? (
+          <EmptyState icon={Briefcase} title="No staff match" description="Clear the search or filters, or add a new staff member." />
+        ) : (
+          <ul aria-label="Staff directory" className="grid gap-4 p-4 sm:grid-cols-2 xl:grid-cols-3">
+            {rows.map((s) => {
+              const a = assignment(s.id)
+              return (
+                <DirectoryCard key={s.id} name={s.name} photo={s.photo} subtitle={`${s.designation} · ${s.empNo}`} onOpen={() => navigate(`/staff/${s.id}`)}
+                  badge={<StatusBadge tone={staffTone[s.status]}>{s.status}</StatusBadge>}
+                  details={[{ icon: Briefcase, text: s.department }, { icon: Phone, text: s.phone }, { icon: Mail, text: s.email }, ...(a.sections.length ? [{ icon: Briefcase, text: `Teaches ${a.sections.length} section${a.sections.length === 1 ? '' : 's'}: ${a.sections.slice(0, 3).join(', ')}${a.sections.length > 3 ? '…' : ''}` }] : [])]}
+                  chips={a.subjects}
+                  actions={<>
+                    <Button size="icon" variant="ghost" aria-label={`Edit ${s.name}`} onClick={() => { setEditing(s); setOpen(true) }}><Pencil className="size-4" /></Button>
+                    <Button size="icon" variant="ghost" aria-label={`Delete ${s.name}`} onClick={() => setToDelete(s)}><Trash2 className="size-4 text-danger-ink" /></Button>
+                  </>} />
+              )
+            })}
+          </ul>
+        )}
       </Card>
       <StaffFormModal open={open} onClose={() => setOpen(false)} staff={editing} onSave={(v) => {
         if (editing) update.mutate({ id: editing.id, patch: v }, { onSuccess: () => toast.success(`${v.name} updated`) })

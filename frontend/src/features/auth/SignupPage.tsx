@@ -60,13 +60,13 @@ export function SignupPage() {
           EDUCORE ERP · Institution Registration
         </div>
 
-        <h2 className="text-2xl font-extrabold tracking-tight text-royal-deep">
-          Create your institution account
-        </h2>
+        <h1 className="text-2xl font-extrabold tracking-tight text-royal-deep">
+          Create your school account
+        </h1>
 
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Register your school or college and get started with smarter
-          institutional management.
+          Register your school and get started with smarter
+          school management.
         </p>
       </div>
 
@@ -78,29 +78,13 @@ export function SignupPage() {
             </label>
             <input
               className={inputClass}
-              placeholder="Enter school or college name"
+              placeholder="Enter school name"
               value={form.institutionName}
               onChange={(event) =>
                 updateField('institutionName', event.target.value)
               }
               required
             />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-ink">
-              Institution type
-            </label>
-            <select
-              className={inputClass}
-              value={form.institutionType}
-              onChange={(event) =>
-                updateField('institutionType', event.target.value)
-              }
-            >
-              <option>School</option>
-              <option>College</option>
-            </select>
           </div>
 
           <div className="space-y-1.5">

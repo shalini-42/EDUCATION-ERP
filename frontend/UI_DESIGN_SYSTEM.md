@@ -1,30 +1,25 @@
-# EDUCORE ERP: premium light UI design system
+# EDUCORE ERP: school UI design system
 
-Defined in `src/styles/index.css` (`@theme` tokens) and used through shared components, so a page rarely needs its own colours.
+Tokens live in `src/styles/index.css` (`@theme` and the tone classes). Pages rarely need their own colours.
 
 ## Palette
-| Role | Token | Value |
-|---|---|---|
-| Page background | `bg-page` | #F3F6FC |
-| Sidebar | `bg-sidebar` | #F8FAFF |
-| Navbar, tables | white | #FFFFFF |
-| Card border | `border-line` | #E5EAF3 |
-| Primary text | `text-ink` | #1E293B |
-| Secondary text | `text-muted` | #5B6B82 (see note) |
-| Brand blue | `bg-royal` | #315EFB |
-| Brand blue for text | `text-royal-ink` | #2347D1 |
-| Input fill | `bg-field` | #F8FAFF |
-| Tints | blue #EAF2FF, purple #F2EDFF, green #E9F8F0, orange #FFF3E5, pink #FFF0F3, cyan #E8F8FC, yellow #FFF9E8, gray #F0F3F9 | |
+| Role | Value |
+|---|---|
+| Application background / alternate section | #EDF2FA / #F1F4FB (`bg-page`, `bg-dash`) |
+| Sidebar / navbar | #E5EDFA / #F8FAFF |
+| Primary brand / secondary brand | #315EBD / #607ED5 (`royal`, `royal-bright`) |
+| Text primary / secondary | #24334D / #566580 (see note) |
+| Borders | #DCE5F1 |
+| Dashboard card colours | students #E5EFFF, teachers #EEE9FF, classes #E4F6EB, attendance #DFF4F7, fees #FFF0DF, admissions #FCE8EF, examinations #E9ECFF |
+| Content containers | light blue #EAF1FC (`primary`), lavender #F0ECFA, mint #E8F5ED, peach #FFF2E6, light cyan #E7F5F8 (`aqua`) |
 
-Note: #64748B (the requested secondary text) measures 4.2:1 on the blue tint, below WCAG AA (4.5:1) for small text. `text-muted` is therefore a slightly deeper #5B6B82; #64748B remains available as `text-slate` for icons and strokes.
-`text-royal-ink` exists for the same reason: #315EFB is used for fills, active states and charts, but text on pastel tints needs the deeper blue.
+Note: the requested secondary text #68778F measures about 4.0:1 on the tinted containers, below WCAG AA (4.5:1) for small text, so body secondary text uses #566580. #68778F stays available as `text-slate` for icons and strokes.
 
-## How to use it
-- `<Card>`: white (tables, receipts, forms inside modals). `<Card tone="accent">`: soft panel in the current module's accent colour. `tone="blue|purple|green|orange|pink|cyan|yellow|gray"`: fixed colour.
-- `<StatCard label=... />`: picks its colour from the label (students blue, teachers purple, classes green, revenue orange, attendance cyan, pending pink); pass `tone` to override. Logic is in `src/lib/tones.ts`.
-- `<ChartCard tone="...">`: tinted chart container.
-- Module accent: `AppShell` sets `data-accent` on `<main>` from the URL (see `accents` in `src/layouts/AppShell.tsx`). Panels (`tone="accent"`), table headers (`.th-tint`) and row hovers (`.row-hover`) follow it. Change a module's colour in that one map.
-- Sidebar: light, strong blue (`gloss`) active item. Two menu items that share a path (for example `/fees` and `/fees?tab=pending`) now highlight only the exact one.
-
-## Not changed
-Routes, authentication, permissions, role dashboards, data and hooks, the services layer and tests. No backend or database files are touched by this change.
+## Using it
+- `<Card>` is tinted by default using the module accent. Printable documents pass `tone="white"`. Choose a colour with `tone="mint|peach|lavender|aqua|primary|blue|purple|green|cyan|orange|pink|indigo|teal|yellow|gray"`.
+- The module accent is one map in `src/layouts/AppShell.tsx` (`accents`). Cards, table headers, row hovers and empty states inside `<main>` follow it.
+- `StatCard` colours itself from its label (or pass `tone`). Logic: `src/lib/tones.ts`.
+- Dashboards use `DashboardHero` and `Panel` from `components/common/DashboardParts.tsx`. Shortcuts and "View all" links appear only for pages the role's menu contains.
+- Directory pages use `ViewToggle` and `DirectoryCard` (`components/common/DirectoryCard.tsx`).
+- Forms group fields with `FormSection`. Loading states use `components/ui/Skeleton.tsx`; page navigation shows a thin progress bar from `AppShell`.
+- Motion is short (140 to 200 ms): `animate-pop` for modals, `animate-slide` for toasts, `popover` for menus. All of it is disabled under `prefers-reduced-motion`.

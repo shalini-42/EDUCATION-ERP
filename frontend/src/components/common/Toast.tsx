@@ -18,7 +18,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-[100] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2">
         {items.map((t) => (
-          <div key={t.id} className={cn('surface flex items-start gap-2.5 p-3.5 shadow-[var(--shadow-lift)]', t.tone === 'error' && 'border-danger/30')}>
+          <div key={t.id} className={cn('surface animate-slide flex items-start gap-2.5 p-3.5 shadow-[var(--shadow-lift)]', t.tone === 'error' && 'border-danger/30')}>
             {t.tone === 'success' ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success-ink" /> : <CircleAlert className="mt-0.5 size-4 shrink-0 text-danger-ink" />}
             <p className="flex-1 text-sm font-medium">{t.message}</p>
             <button type="button" aria-label="Dismiss" onClick={() => setItems((s) => s.filter((x) => x.id !== t.id))} className="text-muted hover:text-ink"><X className="size-4" /></button>

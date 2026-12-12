@@ -1,3 +1,4 @@
+import { PayrollSummary } from '@/features/summaries/ModuleSummaries'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { eachDayOfInterval, endOfMonth, format, getDay, parseISO, startOfMonth } from 'date-fns'
@@ -179,6 +180,7 @@ export function PayrollPage() {
   return (
     <>
       <PageHeader title="Payroll" description="Salary structures, monthly payroll, salary slips and history. Simulated until a backend is connected." />
+      <PayrollSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'monthly', label: 'Monthly payroll' }, { value: 'structure', label: 'Salary structure' }, { value: 'history', label: 'History' }, { value: 'reports', label: 'Reports' }]} />
       {tab === 'monthly' && <MonthlyTab />}
       {tab === 'structure' && <StructureTab />}

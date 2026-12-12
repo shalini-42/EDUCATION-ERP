@@ -1,3 +1,4 @@
+import { InstitutionsSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -91,6 +92,7 @@ export function InstitutionsPage() {
   return (
     <>
       <PageHeader title="Institutions" description="Every school on the platform, with plan and subscription status." actions={<><ExportButton disabled={!rows.length} onClick={() => downloadCsv('institutions.csv', rows.map((i) => ({ Code: i.code, Name: i.name, City: i.city, State: i.state, Board: i.board, Students: i.students, Plan: planOf(i, plans)?.name ?? '', Status: i.status, 'Subscription ends': i.subscriptionEnd })))} /><Button onClick={() => { setEditing(undefined); setOpen(true) }}><Plus className="size-4" /> Add institution</Button></>} />
+      <InstitutionsSummary />
       <Card>
         <Toolbar><SearchInput value={q} onChange={setQ} placeholder="Search name, city or code" /><FilterDropdown label="Status" value={status} onChange={setStatus} options={['Active', 'Trial', 'Suspended', 'Expired'].map((s) => ({ value: s, label: s }))} /><FilterDropdown label="Plan" value={planId} onChange={setPlanId} options={plans.map((p) => ({ value: p.id, label: p.name }))} /></Toolbar>
         <DataTable caption="Institutions" rows={rows} columns={columns} onRowClick={(i) => navigate(`/institutions/${i.id}`)} emptyTitle="No institutions match" />

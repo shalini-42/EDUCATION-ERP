@@ -24,7 +24,7 @@ function NotificationPanel() {
         <span className="absolute right-2.5 top-2.5 size-2 rounded-full bg-danger ring-2 ring-white" />
       </button>
       {open && (
-        <div className="surface absolute right-0 top-12 z-50 w-80 max-w-[calc(100vw-2rem)] p-2 shadow-[var(--shadow-lift)]">
+        <div className="surface popover absolute right-0 top-12 z-50 w-80 max-w-[calc(100vw-2rem)] p-2 shadow-[var(--shadow-lift)]">
           <p className="px-3 py-2 text-sm font-bold text-ink">Notifications</p>
           {notifications.length === 0 && <p className="px-3 py-3 text-sm text-muted">No notifications.</p>}
           <ul>
@@ -56,7 +56,7 @@ function ProfileMenu() {
         </span>
       </button>
       {open && (
-        <div role="menu" className="surface absolute right-0 top-12 z-50 w-56 p-1.5 shadow-[var(--shadow-lift)]">
+        <div role="menu" className="surface popover absolute right-0 top-12 z-50 w-56 p-1.5 shadow-[var(--shadow-lift)]">
           <div className="px-3 py-2">
             <p className="truncate text-sm font-bold text-ink">{user.name}</p>
             <p className="truncate text-xs text-muted">{user.email}</p>
@@ -77,7 +77,7 @@ export function AppHeader({ onMenu }: { onMenu: () => void }) {
   const { settings } = useSchoolSettings()
   const [helpOpen, setHelpOpen] = useState(false)
   return (
-    <header className="print:hidden sticky top-0 z-30 flex w-full min-w-0 h-16 items-center gap-4 border-b border-line bg-white px-4 shadow-[0_1px_0_rgb(30_41_59/0.02)] sm:px-6">
+    <header className="print:hidden sticky top-0 z-30 flex w-full min-w-0 h-16 items-center gap-4 border-b border-line bg-header px-4 shadow-[0_1px_0_rgb(30_41_59/0.02)] sm:px-6">
       <button type="button" onClick={onMenu} aria-label="Open menu" className={`${iconBtn} lg:hidden`}><Menu className="size-5" /></button>
       <div className="hidden min-w-0 md:block">
         <p className="truncate text-sm font-bold text-royal-deep">{settings.name}</p>

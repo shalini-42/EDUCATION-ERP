@@ -33,24 +33,24 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
   if (!open) return null
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-royal-deep/45 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="animate-fade absolute inset-0 bg-royal-deep/45 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={cn('relative flex max-h-[92vh] w-full flex-col rounded-t-3xl bg-white shadow-[var(--shadow-lift)] focus:outline-none sm:rounded-3xl', size === 'sm' && 'sm:max-w-md', size === 'md' && 'sm:max-w-2xl', size === 'lg' && 'sm:max-w-4xl')}
+        className={cn('animate-pop relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-ice shadow-[var(--shadow-lift)] focus:outline-none sm:rounded-3xl', size === 'sm' && 'sm:max-w-md', size === 'md' && 'sm:max-w-2xl', size === 'lg' && 'sm:max-w-4xl')}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-line bg-gradient-to-r from-tint-primary to-tint-secondary px-6 py-4">
           <div>
             <h2 className="text-lg font-extrabold text-royal-deep">{title}</h2>
             {description && <p className="mt-0.5 text-sm text-muted">{description}</p>}
           </div>
           <button type="button" onClick={onClose} aria-label="Close" className="grid size-9 shrink-0 place-items-center rounded-lg text-muted hover:bg-sky-soft hover:text-royal-ink"><X className="size-5" /></button>
         </header>
-        <div className="overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line px-6 py-4">{footer}</footer>}
+        <div className="modal-body overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
+        {footer && <footer className="flex flex-wrap justify-end gap-2 border-t border-line bg-tint-primary px-6 py-4">{footer}</footer>}
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import { CommunicationSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import { CalendarDays, Megaphone, Pencil, Pin, Plus, Send, Trash2 } from 'lucide-react'
@@ -128,6 +129,7 @@ export function CommunicationPage() {
   return (
     <>
       <PageHeader title={user!.role === 'parent' || user!.role === 'student' ? 'Announcements' : 'Communication'} description="School announcements, notices, circulars, events and messages." />
+      <CommunicationSummary />
       <Tabs value={tab} onChange={setTab} tabs={tabs} />
       {tab === 'notices' && <Board kinds={['Announcement', 'Notice', 'Circular']} emptyTitle="No announcements" />}
       {tab === 'events' && <Board kinds={['Event']} emptyTitle="No events" />}

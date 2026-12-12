@@ -1,3 +1,4 @@
+import { AcademicsSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -155,6 +156,7 @@ export function AcademicsPage() {
   return (
     <>
       <PageHeader title="Academics" description="Academic years, subjects, grading and the school calendar." />
+      <AcademicsSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'years', label: 'Academic years' }, { value: 'subjects', label: 'Subjects & allocation' }, { value: 'grading', label: 'Grading' }, { value: 'calendar', label: 'Calendar & holidays' }, { value: 'promotion', label: 'Promotion rules' }]} />
       {tab === 'years' && <YearsTab />}
       {tab === 'subjects' && <SubjectsTab />}

@@ -44,25 +44,47 @@ export function StudentFormModal({ open, onClose, student, onSave }: { open: boo
     <Modal open={open} onClose={onClose} size="lg" title={student ? 'Edit student' : 'Add student'} description={student ? student.admissionNo : 'An admission number is generated when you save.'}
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={submit}>{student ? 'Save changes' : 'Add student'}</Button></>}>
       <form onSubmit={submit} noValidate className="space-y-5">
-        <ImageUploader value={photo} onChange={setPhoto} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Full name" error={errors.name?.message} {...register('name')} />
-          <SelectField label="Gender" options={['Male', 'Female', 'Other'].map((g) => ({ value: g, label: g }))} {...register('gender')} />
-          <DatePicker label="Date of birth" error={errors.dob?.message} {...register('dob')} />
-          <SelectField label="Status" options={['Active', 'Transferred', 'Alumni', 'Inactive'].map((g) => ({ value: g, label: g }))} {...register('status')} />
-          <SelectField label="Class" placeholder="Choose class" error={errors.classId?.message} options={classes.map((c) => ({ value: c.id, label: c.name }))} {...register('classId')} />
-          <SelectField label="Section" placeholder={classId ? 'Choose section' : 'Choose class first'} error={errors.sectionId?.message} options={sections.map((s) => ({ value: s.id, label: s.name }))} {...register('sectionId')} />
-          <FormField label="Roll number" inputMode="numeric" error={errors.rollNo?.message} {...register('rollNo')} />
-          <FormField label="Contact phone" inputMode="tel" error={errors.phone?.message} {...register('phone')} />
-          <SelectField label="Parent or guardian" placeholder="Choose parent" error={errors.parentId?.message} options={parentOptions} {...register('parentId')} />
-          <SelectField label="Second parent (optional)" placeholder="None" options={parentOptions} {...register('secondParentId')} />
+        <div className="form-section tone-teal space-y-4">
+          <h3 className="text-sm font-bold text-ink">Photo</h3>
+          <ImageUploader value={photo} onChange={setPhoto} />
         </div>
-        <TextareaField label="Address" error={errors.address?.message} {...register('address')} />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="City" error={errors.city?.message} {...register('city')} />
-          <FormField label="PIN code" inputMode="numeric" error={errors.pincode?.message} {...register('pincode')} />
+        <div className="form-section tone-blue space-y-4">
+          <h3 className="text-sm font-bold text-ink">Student details</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label="Full name" error={errors.name?.message} {...register('name')} />
+            <SelectField label="Gender" options={['Male', 'Female', 'Other'].map((g) => ({ value: g, label: g }))} {...register('gender')} />
+            <DatePicker label="Date of birth" error={errors.dob?.message} {...register('dob')} />
+            <SelectField label="Status" options={['Active', 'Transferred', 'Alumni', 'Inactive'].map((g) => ({ value: g, label: g }))} {...register('status')} />
+          </div>
         </div>
-        <FileUploader value={docs} onChange={setDocs} label="Student documents" />
+        <div className="form-section tone-indigo space-y-4">
+          <h3 className="text-sm font-bold text-ink">Class placement</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectField label="Class" placeholder="Choose class" error={errors.classId?.message} options={classes.map((c) => ({ value: c.id, label: c.name }))} {...register('classId')} />
+            <SelectField label="Section" placeholder={classId ? 'Choose section' : 'Choose class first'} error={errors.sectionId?.message} options={sections.map((s) => ({ value: s.id, label: s.name }))} {...register('sectionId')} />
+            <FormField label="Roll number" inputMode="numeric" error={errors.rollNo?.message} {...register('rollNo')} />
+          </div>
+        </div>
+        <div className="form-section tone-purple space-y-4">
+          <h3 className="text-sm font-bold text-ink">Guardian and contact</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label="Contact phone" inputMode="tel" error={errors.phone?.message} {...register('phone')} />
+            <SelectField label="Parent or guardian" placeholder="Choose parent" error={errors.parentId?.message} options={parentOptions} {...register('parentId')} />
+            <SelectField label="Second parent (optional)" placeholder="None" options={parentOptions} {...register('secondParentId')} />
+          </div>
+        </div>
+        <div className="form-section tone-cyan space-y-4">
+          <h3 className="text-sm font-bold text-ink">Address</h3>
+          <TextareaField label="Address" error={errors.address?.message} {...register('address')} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label="City" error={errors.city?.message} {...register('city')} />
+            <FormField label="PIN code" inputMode="numeric" error={errors.pincode?.message} {...register('pincode')} />
+          </div>
+        </div>
+        <div className="form-section tone-green space-y-4">
+          <h3 className="text-sm font-bold text-ink">Documents</h3>
+          <FileUploader value={docs} onChange={setDocs} label="Student documents" />
+        </div>
       </form>
     </Modal>
   )

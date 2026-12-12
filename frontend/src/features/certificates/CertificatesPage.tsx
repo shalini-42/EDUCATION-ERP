@@ -1,3 +1,4 @@
+import { CertificatesSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { format, parseISO } from 'date-fns'
@@ -69,6 +70,7 @@ export function CertificatesPage() {
   return (
     <>
       <PageHeader title="Certificates" description="Generate bonafide, study, transfer, character and custom certificates, with a history." actions={<Button onClick={() => setOpen(true)}><Plus className="size-4" /> Generate certificate</Button>} />
+      <CertificatesSummary />
       <Card>
         <Toolbar><SearchInput value={q} onChange={setQ} placeholder="Search number or student" /><FilterDropdown label="Type" value={type} onChange={setType} options={types.map((t) => ({ value: t, label: t }))} /></Toolbar>
         <DataTable caption="Certificate history" rows={rows} columns={columns} onRowClick={(r) => navigate(`/certificates/${r.id}`)} emptyTitle="No certificates issued" emptyAction={<Button onClick={() => setOpen(true)}>Generate certificate</Button>} />

@@ -1,3 +1,4 @@
+import { LibrarySummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -12,6 +13,7 @@ export function LibraryPage() {
   return (
     <>
       <PageHeader title="Library" description="Catalog, issue and return, overdue books and student borrowing records." />
+      <LibrarySummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'catalog', label: 'Book catalog' }, { value: 'issue', label: 'Issue and return' }, { value: 'overdue', label: 'Overdue' }, { value: 'members', label: 'Student records' }, { value: 'reports', label: 'Reports' }]} />
       {tab === 'catalog' && <CatalogTab />}
       {tab === 'issue' && <IssueTab />}

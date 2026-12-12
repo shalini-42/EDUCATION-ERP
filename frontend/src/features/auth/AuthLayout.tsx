@@ -4,7 +4,7 @@ import { Logo } from '@/components/common/Logo'
 export function AuthLayout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <div className="grid min-h-screen bg-page lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <aside className="relative hidden overflow-hidden border-r border-line bg-[linear-gradient(160deg,#eaf2ff_0%,#f2edff_100%)] p-10 lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden border-r border-line bg-[linear-gradient(160deg,#dbe6fd_0%,#ece4fd_100%)] p-10 lg:flex lg:flex-col lg:justify-between">
         <div aria-hidden className="absolute -right-24 -top-24 size-96 rounded-full bg-royal-bright/20 blur-3xl" />
         <div aria-hidden className="absolute -bottom-32 -left-20 size-96 rounded-full bg-[#c9b8ff]/40 blur-3xl" />
         <Logo />

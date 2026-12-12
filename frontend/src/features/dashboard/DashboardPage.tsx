@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { useAuth } from '@/features/auth/AuthContext'
+import { DashboardSkeleton } from '@/components/ui/Skeleton'
 import { RoleDashboard } from './RoleDashboard'
 
 // Chart-heavy dashboards load on demand.
@@ -8,7 +9,7 @@ const PlatformDashboard = lazy(() => import('@/features/super-admin/PlatformPage
 
 export function DashboardPage() {
   const { user } = useAuth()
-  const fallback = <p role="status" className="p-6 text-sm text-muted">Loading dashboard…</p>
+  const fallback = <DashboardSkeleton />
   if (user?.role === 'institution_admin' || user?.role === 'principal') return <Suspense fallback={fallback}><AdminDashboard /></Suspense>
   if (user?.role === 'super_admin') return <Suspense fallback={fallback}><PlatformDashboard /></Suspense>
   return <RoleDashboard />

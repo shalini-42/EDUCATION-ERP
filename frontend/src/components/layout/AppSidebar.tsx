@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { Logo } from '@/components/common/Logo'
 import { navByRole, type NavGroup } from '@/lib/navigation'
 import { useAuth } from '@/features/auth/AuthContext'
 import { cn } from '@/lib/utils'
 
-function Group({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
-  const [open, setOpen] = useState(true)
+function Group({ group, onNavigate, collapsed }: { group: NavGroup; onNavigate: () => void; collapsed: boolean }) {
+  const [expanded, setOpen] = useState(true)
+  // The icon rail has no group headings, so every item stays reachable there.
+  const open = expanded || collapsed
   const loc = useLocation()
   const full = loc.pathname + loc.search
   // Two menu items can share one path (for example /fees and /fees?tab=pending): only the exact one is highlighted.
@@ -23,31 +25,33 @@ function Group({ group, onNavigate }: { group: NavGroup; onNavigate: () => void 
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
+          aria-expanded={expanded}
           aria-controls={id}
-          className="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:text-ink"
+          className={cn('flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-xs font-bold text-muted transition-colors hover:text-ink', collapsed && 'lg:hidden')}
         >
           {group.label}
-          <ChevronDown className={cn('size-3.5 transition-transform', !open && '-rotate-90')} aria-hidden />
+          <ChevronDown className={cn('size-3.5 transition-transform', !expanded && '-rotate-90')} aria-hidden />
         </button>
       )}
       {open && (
-        <ul id={id} className="mt-1 space-y-0.5">
+        <ul id={id} className={cn('mt-1 space-y-1', collapsed && 'lg:border-t lg:border-line lg:pt-2')}>
           {group.items.map(({ label, icon: Icon, to, phase }) => (
             <li key={label}>
               {to ? (
                 <NavLink
                   to={to}
                   onClick={onNavigate}
+                  title={collapsed ? label : undefined}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors',
-                      active(to, isActive) ? 'gloss text-white' : 'text-ink/85 hover:bg-sky-soft hover:text-royal-ink',
+                      'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all',
+                      collapsed && 'lg:justify-center lg:px-0',
+                      active(to, isActive) ? 'gloss text-white' : 'text-ink/85 hover:translate-x-0.5 hover:bg-sky-deep hover:text-royal-ink',
                     )
                   }
                 >
-                  <Icon className="size-[18px]" aria-hidden />
-                  {label}
+                  <Icon className="size-[18px] shrink-0" aria-hidden />
+                  <span className={cn(collapsed && 'lg:sr-only')}>{label}</span>
                 </NavLink>
               ) : (
                 <span
@@ -68,7 +72,7 @@ function Group({ group, onNavigate }: { group: NavGroup; onNavigate: () => void 
   )
 }
 
-export function AppSidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => void }) {
+export function AppSidebar({ mobileOpen, onClose, collapsed, onToggleCollapsed }: { mobileOpen: boolean; onClose: () => void; collapsed: boolean; onToggleCollapsed: () => void }) {
   const { user } = useAuth()
   useEffect(() => {
     if (!mobileOpen) return
@@ -84,21 +88,32 @@ export function AppSidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClo
       <aside
         aria-label="Sidebar"
         className={cn(
-          'print:hidden fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-sidebar transition-[transform,visibility] duration-300 lg:visible lg:translate-x-0',
+          'print:hidden fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-line bg-sidebar transition-[transform,visibility,width] duration-300 lg:visible lg:translate-x-0',
           // When the mobile drawer is closed it is hidden from keyboard and screen reader users too.
           mobileOpen ? 'visible translate-x-0' : 'invisible -translate-x-full',
+          collapsed && 'lg:w-20',
         )}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between px-5">
-          <Logo />
+        <div className={cn('flex h-16 shrink-0 items-center justify-between border-b border-line bg-gradient-to-r from-sky-deep to-tint-secondary px-5', collapsed && 'lg:justify-center lg:px-0')}>
+          <span className={cn(collapsed && 'lg:hidden')}><Logo /></span>
+          {collapsed && <span className="hidden lg:block"><Logo compact /></span>}
           <button type="button" onClick={onClose} aria-label="Close menu" className="grid size-9 place-items-center rounded-lg text-muted hover:bg-sky-soft lg:hidden">
             <X className="size-5" />
           </button>
         </div>
-        <nav aria-label="Main navigation" className="flex-1 space-y-4 overflow-y-auto px-3 pb-6 pt-2">
-          {groups.map((g, i) => <Group key={g.label ?? i} group={g} onNavigate={onClose} />)}
+        <nav aria-label="Main navigation" className="flex-1 space-y-4 overflow-y-auto overflow-x-hidden px-3 pb-6 pt-3">
+          {groups.map((g, i) => <Group key={g.label ?? i} group={g} onNavigate={onClose} collapsed={collapsed} />)}
         </nav>
-        <p className="border-t border-line px-5 py-3 text-[11px] text-muted">Demo build · mock data only</p>
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-pressed={collapsed}
+          className="hidden items-center justify-center gap-2 border-t border-line py-3 text-sm font-semibold text-muted hover:bg-sky-deep hover:text-royal-ink lg:flex"
+        >
+          {collapsed ? <PanelLeftOpen className="size-5" aria-hidden /> : <><PanelLeftClose className="size-5" aria-hidden /> Collapse</>}
+        </button>
+        <p className={cn('border-t border-line px-5 py-3 text-[11px] text-muted', collapsed && 'lg:hidden')}>Demo build · mock data only</p>
       </aside>
     </>
   )

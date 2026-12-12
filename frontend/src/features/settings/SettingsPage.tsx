@@ -1,3 +1,4 @@
+import { SettingsSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useState } from 'react'
 import { Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -182,6 +183,7 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" description="School profile, academic setup, notifications, users and preferences." />
+      <SettingsSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'profile', label: 'School profile' }, { value: 'academic', label: 'Academic' }, { value: 'classes', label: 'Classes' }, { value: 'grading', label: 'Grading' }, { value: 'notifications', label: 'Notifications' }, { value: 'users', label: 'Users and roles' }, { value: 'general', label: 'General' }]} />
       {tab === 'profile' && <ProfileTab />}{tab === 'academic' && <AcademicTab />}{tab === 'classes' && <ClassesTab />}{tab === 'grading' && <GradingTab />}{tab === 'notifications' && <NotificationsTab />}{tab === 'users' && <UsersTab />}{tab === 'general' && <GeneralTab />}
     </>

@@ -1,3 +1,4 @@
+import { ExamsSummary } from '@/features/summaries/ModuleSummaries'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FileText } from 'lucide-react'
@@ -20,6 +21,7 @@ function MyResults() {
   return (
     <>
       <PageHeader title="Results" description={`${student.name}. Open an examination to see the report card.`} />
+      <ExamsSummary />
       <div className="grid gap-4 sm:grid-cols-2">
         {mine.map((e) => (
           <Link key={e.id} to={`/examinations/report/${e.id}/${student.id}`}>

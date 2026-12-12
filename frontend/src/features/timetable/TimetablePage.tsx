@@ -1,3 +1,4 @@
+import { TimetableSummary } from '@/features/summaries/ModuleSummaries'
 import { useMemo, useState } from 'react'
 import { AlertTriangle, Plus } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -65,6 +66,7 @@ export function TimetablePage() {
   return (
     <>
       <PageHeader title="Timetable" description={isLearner ? `Weekly schedule for ${section?.label ?? ''}.` : canEdit ? 'Select a period to assign a subject, teacher and room. Clashes are flagged.' : 'Weekly schedules by class and teacher.'} />
+      <TimetableSummary />
       {!isLearner && (
         <div className="flex flex-wrap items-end gap-3">
           <Tabs value={mode} onChange={setMode} tabs={[{ value: 'class', label: 'Class timetable' }, { value: 'teacher', label: 'Teacher timetable' }]} />

@@ -1,3 +1,4 @@
+import { TransportSummary } from '@/features/summaries/ModuleSummaries'
 import { useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -225,6 +226,7 @@ export function TransportPage() {
   return (
     <>
       <PageHeader title="Transport" description="Vehicles, drivers, routes, stops and student allocation." />
+      <TransportSummary />
       <Tabs value={tab} onChange={setTab} tabs={[{ value: 'vehicles', label: 'Vehicles' }, { value: 'drivers', label: 'Drivers' }, { value: 'routes', label: 'Routes and stops' }, { value: 'allocation', label: 'Student allocation' }, { value: 'reports', label: 'Reports' }]} />
       {tab === 'vehicles' && <VehiclesTab />}{tab === 'drivers' && <DriversTab />}{tab === 'routes' && <RoutesTab />}{tab === 'allocation' && <AllocationTab />}{tab === 'reports' && <ReportsTab />}
     </>

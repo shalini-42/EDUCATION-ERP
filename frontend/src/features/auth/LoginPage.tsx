@@ -52,9 +52,9 @@ export function LoginPage() {
   return (
     <AuthLayout wide>
       <div className="flex items-center gap-3">
-        <h2 className="text-2xl font-extrabold tracking-tight text-royal-deep">
+        <h1 className="text-2xl font-extrabold tracking-tight text-royal-deep">
           Sign in to EDUCORE
-        </h2>
+        </h1>
 
         <StatusBadge tone="warning">Demo</StatusBadge>
       </div>

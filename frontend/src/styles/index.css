@@ -5,33 +5,38 @@
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Brand */
-  --color-royal: #315efb;            /* primary brand blue: buttons, active nav, charts */
-  --color-royal-ink: #2347d1;        /* brand blue for TEXT (passes AA on white and on every tint below) */
-  --color-royal-deep: #153477;
-  --color-royal-bright: #5b83ff;
+  --color-royal: #315ebd;            /* primary brand blue: buttons, active nav, charts */
+  --color-royal-ink: #2a52a4;        /* brand blue for TEXT (passes AA on white and on every tint below) */
+  --color-royal-deep: #1f3a78;
+  --color-royal-bright: #607ed5;
 
   /* Surfaces */
-  --color-page: #f3f6fc;             /* main page background */
-  --color-sidebar: #f8faff;          /* sidebar background */
-  --color-ice: #f3f6fc;
-  --color-sky-soft: #eaf2ff;
-  --color-sky-deep: #dce8ff;
-  --color-field: #f8faff;            /* input background */
+  --color-page: #edf2fa;             /* application background */
+  --color-dash: #f1f4fb;             /* dashboard background */
+  --color-sidebar: #e5edfa;
+  --color-header: #f8faff;
+  --color-ice: #f4f7fe;              /* inner tiles on tinted containers */
+  --color-sky-soft: #dfe8fc;
+  --color-sky-deep: #d0defb;
+  --color-field: #fbfcff;            /* inputs: near-white so they stand out on tints */
 
-  /* Pastel card tints */
-  --color-tint-blue: #eaf2ff;
-  --color-tint-purple: #f2edff;
-  --color-tint-green: #e9f8f0;
-  --color-tint-orange: #fff3e5;
-  --color-tint-pink: #fff0f3;
-  --color-tint-cyan: #e8f8fc;
-  --color-tint-yellow: #fff9e8;
+  /* Section colours */
+  --color-tint-primary: #e6eefc;
+  --color-tint-secondary: #f0eafe;
+  --color-tint-analytics: #e6f4f8;
+  --color-tint-student: #e8f0ff;
+  --color-tint-teacher: #f0eafe;
+  --color-tint-attendance: #e5f6ef;
+  --color-tint-fees: #fff1e5;
+  --color-tint-admission: #fcecf2;
+  --color-tint-exam: #eaf1ff;
+  --color-tint-report: #e9f5f7;
 
   /* Text and lines */
-  --color-ink: #1e293b;
-  --color-muted: #5b6b82;            /* secondary text: slightly deeper than #64748B so it keeps 4.5:1 on tinted cards */
-  --color-slate: #64748b;            /* non-text secondary colour (icons, strokes) */
-  --color-line: #e5eaf3;
+  --color-ink: #24334d;
+  --color-muted: #566580;             /* secondary text: a touch deeper than the requested #68778F so it keeps 4.5:1 on every tint */
+  --color-slate: #68778f;            /* requested secondary colour, used for icons and strokes */
+  --color-line: #dce5f1;
 
   --color-success: #16a36a;
   --color-warning: #e6a23c;
@@ -44,31 +49,30 @@
   --color-danger-solid: #c43434;
   --color-warning-solid: #a8620a;
 
-  --shadow-card: 0 1px 2px rgb(30 41 59 / 0.04), 0 6px 18px -8px rgb(49 94 251 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(30 41 59 / 0.05), 0 16px 34px -12px rgb(49 94 251 / 0.26);
-  --shadow-glow: 0 6px 18px -4px rgb(49 94 251 / 0.5);
+  --shadow-card: 0 1px 2px rgb(36 51 77 / 0.04), 0 6px 18px -8px rgb(49 94 189 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(36 51 77 / 0.05), 0 16px 34px -12px rgb(49 94 189 / 0.28);
+  --shadow-glow: 0 6px 18px -4px rgb(49 94 189 / 0.5);
 }
 
-/* Colour tones. A tone sets three variables; any element inside can read them.
-   --tone-bg: soft fill   --tone-line: matching border   --tone-icon: deeper colour for icon chips (white icon stays >= 3:1) */
-:root, .tone-blue   { --tone-bg: #eaf2ff; --tone-line: #d6e4fb; --tone-icon: #315efb; }
-.tone-purple { --tone-bg: #f2edff; --tone-line: #e2d8fb; --tone-icon: #7c3aed; }
-.tone-green  { --tone-bg: #e9f8f0; --tone-line: #cdeadb; --tone-icon: #059669; }
-.tone-orange { --tone-bg: #fff3e5; --tone-line: #f8dfc2; --tone-icon: #c2670a; }
-.tone-pink   { --tone-bg: #fff0f3; --tone-line: #f8d5dd; --tone-icon: #db2777; }
-.tone-cyan   { --tone-bg: #e8f8fc; --tone-line: #c8ebf3; --tone-icon: #0e7490; }
-.tone-yellow { --tone-bg: #fff9e8; --tone-line: #f1e3b5; --tone-icon: #a16207; }
-.tone-gray   { --tone-bg: #f0f3f9; --tone-line: #dfe5ef; --tone-icon: #64748b; }
-
-/* Each module owns one accent: panels, table headers and row hovers inside <main data-accent="..."> use it. */
-[data-accent='blue']   { --tone-bg: #eaf2ff; --tone-line: #d6e4fb; --tone-icon: #315efb; }
-[data-accent='purple'] { --tone-bg: #f2edff; --tone-line: #e2d8fb; --tone-icon: #7c3aed; }
-[data-accent='green']  { --tone-bg: #e9f8f0; --tone-line: #cdeadb; --tone-icon: #059669; }
-[data-accent='orange'] { --tone-bg: #fff3e5; --tone-line: #f8dfc2; --tone-icon: #c2670a; }
-[data-accent='pink']   { --tone-bg: #fff0f3; --tone-line: #f8d5dd; --tone-icon: #db2777; }
-[data-accent='cyan']   { --tone-bg: #e8f8fc; --tone-line: #c8ebf3; --tone-icon: #0e7490; }
-[data-accent='yellow'] { --tone-bg: #fff9e8; --tone-line: #f1e3b5; --tone-icon: #a16207; }
-[data-accent='gray']   { --tone-bg: #f0f3f9; --tone-line: #dfe5ef; --tone-icon: #64748b; }
+/* Colour tones. --tone-bg: container fill, --tone-line: border, --tone-icon: deep accent for icon chips (white glyph >= 3:1).
+   A tone comes from a .tone-* class, or from the module accent on <main data-accent>.
+   Stat cards use: blue students, purple teachers, green classes, cyan attendance, orange fees, pink admissions, indigo examinations.
+   Content containers use: primary (light blue), lavender, mint, peach, aqua (light cyan). */
+.tone-blue, [data-accent='blue'] { --tone-bg: #e5efff; --tone-line: #c7d9f7; --tone-icon: #315ebd; }
+:root, .tone-primary, [data-accent='primary'] { --tone-bg: #eaf1fc; --tone-line: #cddcf3; --tone-icon: #315ebd; }
+.tone-purple, [data-accent='purple'] { --tone-bg: #eee9ff; --tone-line: #d8cff8; --tone-icon: #6d4fd6; }
+.tone-green, [data-accent='green'] { --tone-bg: #e4f6eb; --tone-line: #bfe5cf; --tone-icon: #047857; }
+.tone-orange, [data-accent='orange'] { --tone-bg: #fff0df; --tone-line: #f6d7b2; --tone-icon: #b45309; }
+.tone-pink, [data-accent='pink'] { --tone-bg: #fce8ef; --tone-line: #f3c8d7; --tone-icon: #be185d; }
+.tone-cyan, [data-accent='cyan'] { --tone-bg: #dff4f7; --tone-line: #b8e0e8; --tone-icon: #0e7490; }
+.tone-indigo, [data-accent='indigo'] { --tone-bg: #e9ecff; --tone-line: #cdd4f9; --tone-icon: #4338ca; }
+.tone-teal, [data-accent='teal'] { --tone-bg: #e7f5f8; --tone-line: #c2e1e8; --tone-icon: #0f766e; }
+.tone-lavender, [data-accent='lavender'] { --tone-bg: #f0ecfa; --tone-line: #dcd3f2; --tone-icon: #6d4fd6; }
+.tone-mint, [data-accent='mint'] { --tone-bg: #e8f5ed; --tone-line: #c6e4d2; --tone-icon: #047857; }
+.tone-peach, [data-accent='peach'] { --tone-bg: #fff2e6; --tone-line: #f6d9bb; --tone-icon: #b45309; }
+.tone-aqua, [data-accent='aqua'] { --tone-bg: #e7f5f8; --tone-line: #c2e1e8; --tone-icon: #0e7490; }
+.tone-yellow, [data-accent='yellow'] { --tone-bg: #fbf4dd; --tone-line: #eddfaa; --tone-icon: #a16207; }
+.tone-gray, [data-accent='gray'] { --tone-bg: #e9eef8; --tone-line: #ced8ea; --tone-icon: #475569; }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
@@ -84,29 +88,64 @@
   .gloss {
     background:
       linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 52%),
-      linear-gradient(135deg, #4f7bff 0%, var(--color-royal) 55%, #2447d8 130%);
+      linear-gradient(135deg, #5a82dd 0%, var(--color-royal) 55%, #284c9a 130%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), var(--shadow-glow);
   }
   .gloss-deep {
     background:
       linear-gradient(180deg, rgb(255 255 255 / 0.10) 0%, rgb(255 255 255 / 0) 40%),
-      linear-gradient(165deg, var(--color-royal) 0%, #1f3fae 100%);
+      linear-gradient(165deg, var(--color-royal) 0%, #25489a 100%);
   }
+  /* Every container is tinted. White is reserved for inputs, menus and printed documents. */
   .surface {
-    @apply min-w-0 rounded-2xl border border-line bg-white;
+    @apply min-w-0 rounded-2xl border;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--tone-bg) 60%, white) 0, var(--tone-bg) 96px);
+    border-color: var(--tone-line);
     box-shadow: var(--shadow-card);
   }
-  /* Soft tinted panel: reads --tone-* from its own tone class or from the module accent on <main>. */
-  .surface-tint {
-    background: var(--tone-bg);
-    border-color: var(--tone-line);
+  .surface > :first-child, .surface > :first-child > .overflow-x-auto:first-child { border-top-left-radius: 0.95rem; border-top-right-radius: 0.95rem; }
+  .surface-tint { border-color: var(--tone-line); }
+  .popover { background: var(--color-header); }
+  .th-tint, main thead tr { background: color-mix(in srgb, var(--tone-icon) 13%, var(--tone-bg)); }
+  main tbody { background: color-mix(in srgb, var(--tone-bg) 70%, white); }
+  .row-hover:hover, main tbody tr:hover { background: color-mix(in srgb, var(--tone-icon) 9%, white); }
+  .hero {
+    border: 1px solid var(--tone-line);
+    background:
+      radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--tone-icon) 22%, transparent), transparent 70%),
+      linear-gradient(115deg, color-mix(in srgb, var(--tone-icon) 14%, var(--tone-bg)), var(--tone-bg) 55%, #ede7fe);
+    box-shadow: var(--shadow-card);
   }
-  /* Table header and row hover follow the module accent. */
-  .th-tint { background: color-mix(in srgb, var(--tone-bg) 85%, white); }
-  .row-hover:hover { background: color-mix(in srgb, var(--tone-bg) 55%, white); }
+  .form-section, .modal-body > form:not(:has(.form-section)) {
+    border: 1px solid var(--tone-line);
+    background: var(--tone-bg);
+    border-radius: 1rem;
+    padding: 1rem;
+  }
   .glass {
     @apply border border-white/60 bg-white/70 backdrop-blur-xl;
   }
+}
+
+/* Motion: short and quiet. All of it is switched off by prefers-reduced-motion below. */
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes route-progress { 0% { transform: translateX(-100%); } 60% { transform: translateX(-20%); } 100% { transform: translateX(-4%); } }
+.animate-pop { animation: pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-fade { animation: fade-in 160ms ease-out both; }
+.animate-slide { animation: slide-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.popover { animation: pop-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: top right; }
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--tone-icon) 8%, var(--tone-bg)) 30%, color-mix(in srgb, var(--tone-icon) 3%, white) 50%, color-mix(in srgb, var(--tone-icon) 8%, var(--tone-bg)) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media print {
+  body, .surface, .hero, main thead tr, main tbody { background: #fff !important; box-shadow: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

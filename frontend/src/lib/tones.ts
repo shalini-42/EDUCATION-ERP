@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 /** 'white' is the default (tables, receipts). 'accent' follows the module accent set on <main>. */
-export type Tone = 'white' | 'accent' | 'blue' | 'purple' | 'green' | 'orange' | 'pink' | 'cyan' | 'yellow' | 'gray'
+export type Tone = 'white' | 'accent' | 'primary' | 'lavender' | 'mint' | 'peach' | 'aqua' | 'indigo' | 'teal' | 'blue' | 'purple' | 'green' | 'orange' | 'pink' | 'cyan' | 'yellow' | 'gray'
 
 export function toneClass(tone: Tone): string {
   if (tone === 'white') return ''
@@ -11,9 +11,11 @@ export function toneClass(tone: Tone): string {
 const rules: [RegExp, Tone][] = [
   [/pending|overdue|due|unpaid|outstanding|absent|rejected|expired|fine/i, 'pink'],
   [/fee|revenue|collect|paid|payroll|salary|net pay|mrr|arr|amount|income/i, 'orange'],
-  [/attend|present|late|leave/i, 'cyan'],
+  [/attend|present/i, 'cyan'],
+  [/late|leave/i, 'cyan'],
   [/teacher|staff|employee|faculty|parent|guardian|user/i, 'purple'],
-  [/class|section|subject|book|title|librar|room|vehicle|route|driver|hostel|exam|result|pass|homework/i, 'green'],
+  [/exam|result|grade|certificate/i, 'indigo'],
+  [/class|section|subject|book|title|librar|room|vehicle|route|driver|hostel|pass|homework/i, 'green'],
   [/student|admission|enrol|institution|school|plan/i, 'blue'],
 ]
 const cycle: Tone[] = ['blue', 'purple', 'green', 'orange', 'cyan', 'yellow']

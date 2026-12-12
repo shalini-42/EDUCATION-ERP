@@ -84,7 +84,7 @@ export function HomePage() {
     <div className="min-h-screen overflow-hidden bg-page text-ink">
 
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-line/80 bg-white/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-line/80 bg-header/90 backdrop-blur-xl">
         <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
 
           <Link to="/" onClick={closeMenu} className="flex items-center gap-3">
@@ -141,7 +141,7 @@ export function HomePage() {
 
         {/* Mobile navigation */}
         {menuOpen && (
-          <div className="border-t border-line bg-white px-5 py-5 shadow-card lg:hidden">
+          <div className="border-t border-line bg-header px-5 py-5 shadow-card lg:hidden">
             <div className="mx-auto flex max-w-5xl flex-col gap-4">
 
               {[
@@ -187,7 +187,7 @@ export function HomePage() {
       <main>
 
         {/* Hero */}
-        <section id="home" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eaf2ff_0%,#f3f6fc_100%)]">
+        <section id="home" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#e6eefc_0%,#eef2fa_100%)]">
           <div className="pointer-events-none absolute -right-40 -top-32 size-[520px] rounded-full bg-sky-deep/60 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-60 -left-40 size-[500px] rounded-full bg-blue-100/70 blur-3xl" />
 
@@ -227,7 +227,7 @@ export function HomePage() {
 
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-xl border border-royal/20 bg-white px-7 py-4 text-sm font-bold text-royal-ink transition hover:border-royal hover:bg-sky-soft"
+                  className="inline-flex items-center gap-2 rounded-xl border border-royal/20 bg-header px-7 py-4 text-sm font-bold text-royal-ink transition hover:border-royal hover:bg-sky-soft"
                 >
                   Discover Features <ArrowUpRight className="size-4" />
                 </a>
@@ -255,7 +255,7 @@ export function HomePage() {
             <div className="relative mx-auto w-full max-w-[590px]">
               <div className="absolute -inset-5 rounded-[36px] bg-gradient-to-br from-blue-200/60 to-transparent blur-2xl" />
 
-              <div className="relative rounded-[26px] border border-white bg-white p-3 shadow-[0_30px_90px_-25px_rgba(21,52,119,0.30)] sm:p-5">
+              <div className="relative rounded-[26px] border border-sky-deep bg-tint-primary p-3 shadow-[0_30px_90px_-25px_rgba(21,52,119,0.30)] sm:p-5">
 
                 <div className="flex items-center justify-between border-b border-line pb-4">
                   <div className="flex items-center gap-2.5">
@@ -337,7 +337,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="absolute -left-5 top-1/3 hidden items-center gap-3 rounded-2xl border border-white bg-white p-3 shadow-lift sm:flex">
+              <div className="absolute -left-5 top-1/3 hidden items-center gap-3 rounded-2xl border border-[#dacdfa] bg-tint-teacher p-3 shadow-lift sm:flex">
                 <span className="grid size-10 place-items-center rounded-xl bg-green-50 text-success-ink">
                   <ShieldCheck className="size-5" />
                 </span>
@@ -348,7 +348,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="absolute -bottom-5 -right-2 hidden items-center gap-3 rounded-2xl border border-white bg-white p-3 shadow-lift sm:flex">
+              <div className="absolute -bottom-5 -right-2 hidden items-center gap-3 rounded-2xl border border-[#bfe6d5] bg-tint-attendance p-3 shadow-lift sm:flex">
                 <span className="grid size-10 place-items-center rounded-xl bg-sky-soft text-royal-ink">
                   <Clock3 className="size-5" />
                 </span>
@@ -388,7 +388,7 @@ export function HomePage() {
                 return (
                   <div
                     key={feature.title}
-                    className="group rounded-2xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-lift"
+                    className="group rounded-2xl border border-line p-6 [&:nth-child(6n+1)]:bg-tint-student [&:nth-child(6n+2)]:bg-tint-teacher [&:nth-child(6n+3)]:bg-tint-attendance [&:nth-child(6n+4)]:bg-tint-fees [&:nth-child(6n+5)]:bg-tint-admission [&:nth-child(6n)]:bg-tint-analytics shadow-card transition duration-300 hover:-translate-y-1 hover:border-royal/30 hover:shadow-lift"
                   >
                     <span className="gloss grid size-12 place-items-center rounded-xl text-white shadow-card transition group-hover:scale-105">
                       <Icon className="size-6" />
@@ -413,7 +413,7 @@ export function HomePage() {
         </section>
 
         {/* Solutions */}
-        <section id="solutions" className="bg-[#f2edff]/60 px-5 py-24 sm:px-8 lg:px-12">
+        <section id="solutions" className="bg-tint-secondary px-5 py-24 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
 
             <div className="mx-auto max-w-2xl text-center">
@@ -453,18 +453,18 @@ export function HomePage() {
                 </Link>
               </div>
 
-              <div className="relative overflow-hidden rounded-3xl border border-line bg-white p-8 shadow-card sm:p-10">
+              <div className="relative overflow-hidden rounded-3xl border border-line bg-tint-secondary p-8 shadow-card sm:p-10">
                 <div className="absolute -right-12 -top-12 size-52 rounded-full border-[30px] border-sky-soft" />
 
                 <Building2 className="size-10 text-royal-ink" />
 
                 <h3 className="mt-8 text-2xl font-extrabold text-royal-deep">
-                  For Colleges
+                  For School Leaders
                 </h3>
 
                 <p className="mt-4 max-w-md text-sm leading-7 text-muted">
-                  Bring academic information, staff administration,
-                  examinations and institutional workflows together.
+                  Give principals and administrators one clear view of
+                  academics, staff, attendance, fees and communication.
                 </p>
 
                 <Link
@@ -480,7 +480,7 @@ export function HomePage() {
         </section>
 
         {/* About and benefits */}
-        <section id="about" className="bg-[#e9f8f0]/60 px-5 py-24 sm:px-8 lg:px-12">
+        <section id="about" className="bg-tint-attendance px-5 py-24 sm:px-8 lg:px-12">
           <div className="mx-auto grid max-w-[1280px] items-center gap-14 lg:grid-cols-2">
 
             <div>
@@ -510,7 +510,7 @@ export function HomePage() {
               {benefits.map((benefit) => (
                 <div
                   key={benefit}
-                  className="flex items-start gap-3 rounded-2xl border border-line bg-white p-5 shadow-card"
+                  className="flex items-start gap-3 rounded-2xl border border-line bg-tint-analytics p-5 shadow-card"
                 >
                   <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
                   <p className="text-sm font-bold leading-6 text-ink">
@@ -524,7 +524,7 @@ export function HomePage() {
         </section>
 
         {/* Final CTA */}
-        <section className="bg-[#e9f8f0]/60 px-5 pb-24 sm:px-8 lg:px-12">
+        <section className="bg-tint-attendance px-5 pb-24 sm:px-8 lg:px-12">
           <div className="gloss-deep relative mx-auto max-w-[1440px] overflow-hidden rounded-[30px] px-7 py-16 text-center text-white shadow-lift sm:px-12 sm:py-20">
 
             <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full border-[45px] border-white/10" />
@@ -568,7 +568,7 @@ export function HomePage() {
       {/* Footer */}
       <footer
         id="contact"
-        className="border-t border-line bg-ice px-5 pb-8 pt-14 sm:px-8 lg:px-12"
+        className="border-t border-line bg-sidebar px-5 pb-8 pt-14 sm:px-8 lg:px-12"
       >
         <div className="mx-auto grid max-w-[1440px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
